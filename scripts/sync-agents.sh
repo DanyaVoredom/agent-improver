@@ -24,7 +24,11 @@ for target in "${TARGETS[@]}"; do
     continue
   fi
   if [ -f "$target" ]; then
-    cp "$target" "$target.bak"
+    backup="$(mktemp "$target.bak.XXXXXXXX")"
+    if ! cp -p "$target" "$backup"; then
+      rm -f "$backup"
+      exit 1
+    fi
   fi
   cp "$ROOT/AGENTS.md" "$target"
   echo "updated: $target"
