@@ -1,0 +1,6 @@
+service.json
+manulai.key
+opencode.json.ssd
+*.bak*
+node_modules/
+*.log
