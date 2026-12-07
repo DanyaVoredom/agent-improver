@@ -11,7 +11,12 @@ trap 'rm -f "$TMP"' EXIT
   cat "$ROOT/capabilities.md"
 } > "$TMP"
 
-if ! diff -u "$TMP" "$ROOT/AGENTS.md"; then
-  echo "AGENTS.md is out of date. Run scripts/merge-agents.sh" >&2
+if [ ! -f "$ROOT/AGENTS.generated.md" ]; then
+  echo "missing file: $ROOT/AGENTS.generated.md. Run scripts/merge-agents.sh" >&2
+  exit 1
+fi
+
+if ! diff -u "$TMP" "$ROOT/AGENTS.generated.md"; then
+  echo "AGENTS.generated.md is out of date. Run scripts/merge-agents.sh" >&2
   exit 1
 fi

@@ -1,2 +1,42 @@
-AGENTS.md
-/analysis/
+# Build artifacts and temporary files
+*.bak
+*.bak.*
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Android and native artifacts
+*.apk
+*.aab
+*.dex
+*.jar
+*.so
+*.so.*
+*.dll
+*.dylib
+*.bin
+*.img
+*.elf
+*.o
+*.a
+
+# Dumps, cores and large analysis artifacts
+*.dump
+*.core
+*.dmp
+/analysis/*
+!/analysis/*.md
+
+# Python and Node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+
+# Serena local state
+.serena/

@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SOURCE="$ROOT/AGENTS.generated.md"
 "$ROOT/scripts/merge-agents.sh"
 
 if [ "$#" -gt 0 ]; then
@@ -18,19 +19,49 @@ fi
 updated=0
 for target in "${TARGETS[@]}"; do
   [ -n "$target" ] || continue
-  dir="$(dirname "$target")"
+  target_file="$target"
+  if [ -L "$target" ]; then
+    target_file="$(readlink -f "$target")"
+  fi
+  dir="$(dirname "$target_file")"
   if [ ! -d "$dir" ]; then
     echo "skip: $target (directory not found)" >&2
     continue
   fi
-  if [ -f "$target" ]; then
-    backup="$(mktemp "$target.bak.XXXXXXXX")"
-    if ! cp -p "$target" "$backup"; then
+
+  if [ -f "$target_file" ]; then
+    backup="$(mktemp "$target_file.bak.XXXXXXXX")"
+    if ! cp -p "$target_file" "$backup"; then
       rm -f "$backup"
       exit 1
     fi
+    while IFS= read -r old; do
+      rm -f -- "$old"
+    done < <(
+      find "$dir" -maxdepth 1 -name "$(basename "$target_file").bak.*" -printf '%T@ %p\n' \
+        | sort -rn \
+        | tail -n +6 \
+        | cut -d' ' -f2-
+    )
   fi
-  cp "$ROOT/AGENTS.md" "$target"
+
+  tmp="$(mktemp "$dir/.AGENTS.XXXXXXXX")"
+  if ! cp -p "$SOURCE" "$tmp"; then
+    rm -f "$tmp"
+    exit 1
+  fi
+  if [ -f "$target_file" ]; then
+    chmod --reference="$target_file" "$tmp"
+  fi
+  if ! mv -f "$tmp" "$target_file"; then
+    rm -f "$tmp"
+    exit 1
+  fi
+  if ! cmp -s "$SOURCE" "$target_file"; then
+    echo "verify failed: $target" >&2
+    exit 1
+  fi
+
   echo "updated: $target"
   updated=1
 done

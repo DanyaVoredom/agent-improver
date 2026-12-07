@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONTRACT="$ROOT/contract.md"
 CAPABILITIES="$ROOT/capabilities.md"
-OUTPUT="$ROOT/AGENTS.md"
+OUTPUT="$ROOT/AGENTS.generated.md"
 
 for file in "$CONTRACT" "$CAPABILITIES"; do
   if [ ! -f "$file" ]; then
