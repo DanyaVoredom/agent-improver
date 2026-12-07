@@ -17,14 +17,32 @@ OUT=${2:-"/tmp/opencode/re/$HASH"}
 mkdir -p "$OUT"
 REPORT="$OUT/triage.md"
 
-AAPT2=$(command -v aapt2 || true)
-if [ -z "$AAPT2" ]; then
-	AAPT2=$(find /home/danypc/Android/Sdk/build-tools -maxdepth 2 -name aapt2 2>/dev/null | sort -V | tail -1)
-fi
-APKSIGNER=$(command -v apksigner || true)
-if [ -z "$APKSIGNER" ]; then
-	APKSIGNER=$(find /home/danypc/Android/Sdk/build-tools -maxdepth 2 -name apksigner 2>/dev/null | sort -V | tail -1)
-fi
+find_build_tool() {
+	local tool=$1
+	if command -v "$tool" >/dev/null 2>&1; then
+		command -v "$tool"
+		return
+	fi
+	local roots=(
+		"${ANDROID_HOME:-}"
+		"${ANDROID_SDK_ROOT:-}"
+		"$HOME/Android/Sdk"
+		"/opt/android-sdk"
+		"/usr/lib/android-sdk"
+	)
+	local root found
+	for root in "${roots[@]}"; do
+		[ -n "$root" ] || continue
+		found=$(find "$root/build-tools" -maxdepth 2 -name "$tool" -type f 2>/dev/null | sort -V | tail -1)
+		if [ -n "$found" ]; then
+			printf '%s\n' "$found"
+			return
+		fi
+	done
+}
+
+AAPT2=$(find_build_tool aapt2)
+APKSIGNER=$(find_build_tool apksigner)
 
 {
 	echo "# APK triage"
