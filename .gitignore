@@ -1,5 +1,7 @@
 service.json
+AGENTS.md
 manulai.key
+danyai.key
 opencode.json.ssd
 *.bak*
 node_modules/
