@@ -1,31 +1,57 @@
 # CDN and Jailbreak
 
-Репозиторий с контрактом, описанием возможностей агента и скриптами для сборки AGENTS.md.
+Репозиторий с контрактом, описанием возможностей агента и инструментами сборки AGENTS.md.
 
 ## Файлы
 
-- contract.md: контракт и команды.
-- capabilities.md: возможности, ограничения и правила работы.
-- AGENTS.generated.md: собранный артефакт contract.md + capabilities.md. Отслеживается в git.
-- AGENTS.md: проектная память этого репозитория. В глобальный AGENTS.md не синхронизируется.
+- contract.md: правила, принципы, форматы, приоритеты и команды.
+- capabilities.md: основные правила, стиль, Git, контекст, MCP и память.
+- AGENTS.generated.md: собранный артефакт, отслеживается в git.
+- AGENTS.md: проектная память репозитория, в глобальный файл не синхронизируется.
+- VERSION: версия контракта.
+- CHANGELOG.md: история изменений.
+- Makefile: build, check, test, lint, status, sync, rollback.
 
 ## Скрипты
 
-- scripts/merge-agents.sh: пересобирает AGENTS.generated.md из contract.md и capabilities.md.
-- scripts/check-agents.sh: проверяет, что AGENTS.generated.md соответствует результату merge-agents.sh.
-- scripts/sync-agents.sh: выполняет merge-agents.sh и копирует AGENTS.generated.md в целевые AGENTS.md.
-  - цели обязательны: аргументы или AGENTS_TARGETS (пути через двоеточие);
-  - без целей скрипт завершается с ошибкой;
-  - перед заменой создаёт уникальную резервную копию target.bak.*;
-  - сохраняет последние пять резервных копий для каждого target;
-  - пишет через временный файл и проверяет результат через cmp;
-  - завершится с ошибкой, если ни один путь не обновлён.
-- scripts/install-hooks.sh: устанавливает pre-commit hook, который запускает check-agents.sh.
+- scripts/merge-agents.sh: пересобирает AGENTS.generated.md.
+- scripts/check-agents.sh: проверяет соответствие артефакта источникам.
+- scripts/sync-agents.sh: пересобирает артефакт и обновляет целевые AGENTS.md.
+  - цели обязательны: аргументы или AGENTS_TARGETS;
+  - --check сравнивает цели с артефактом без записи;
+  - --dry-run показывает будущие изменения без записи;
+  - перед заменой создаёт target.bak.* и хранит пять последних копий;
+  - пишет атомарно, сохраняет режим и симлинки, проверяет результат через cmp.
+- scripts/rollback-agents.sh: показывает и восстанавливает резервные копии.
+- scripts/status.sh: показывает версию, состояние артефакта, целей, git-реп, hook, MCP и памяти.
+- scripts/lint-contract.sh: проверяет дубли, типографику, проектные правила и секреты.
+- scripts/install-hooks.sh: устанавливает pre-commit hook.
+- scripts/new-project-memory.sh: создаёт AGENTS.md проекта из шаблона.
+
+## Документация
+
+- docs/sync.md: цикл изменений, цели, режимы и резервные копии.
+- docs/recovery.md: список копий, откат и ручное восстановление.
+- templates/project-AGENTS.md: шаблон проектной памяти.
+
+## Быстрый старт
+
+```sh
+make build
+make check
+make test
+make lint
+make status TARGETS="/root/.config/opencode/AGENTS.md"
+make sync TARGETS="/root/.config/opencode/AGENTS.md"
+make sync TARGETS="/root/.config/opencode/AGENTS.md" DRY_RUN=1
+make rollback TARGETS="/root/.config/opencode/AGENTS.md"
+```
 
 ## Проверка
 
 ```sh
 bash scripts/check-agents.sh
+bash tests/run.sh
 ```
 
 ## Контакты

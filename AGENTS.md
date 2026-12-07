@@ -2,7 +2,7 @@
 
 Проектная память. Глобальные правила: ~/.config/opencode/AGENTS.md. Здесь только факты проекта и протокол памяти.
 
-Репозиторий хранит контракт агента и скрипты сборки. Деплоя нет. Remote: codeberg.org/DanyaVoredom/cdn, ветка main.
+Репозиторий хранит контракт агента и инструменты сборки. Деплоя нет. Remote: codeberg.org/DanyaVoredom/cdn, ветка main.
 
 ## Файлы
 
@@ -10,15 +10,21 @@
 - capabilities.md: стиль, Git, контекст, MCP и память.
 - AGENTS.generated.md: собранный артефакт contract.md + capabilities.md; в git, вручную не редактировать.
 - AGENTS.md: эта проектная память; в глобальный файл не синхронизируется.
+- VERSION и CHANGELOG.md: версия и история контракта.
+- Makefile, docs/, templates/, tests/: сборка, документация, шаблон и тесты.
 
 ## Команды
 
-- bash scripts/merge-agents.sh: пересобрать артефакт.
-- bash scripts/check-agents.sh: проверить соответствие.
-- bash scripts/sync-agents.sh: пересобрать и скопировать в цели.
-- bash scripts/install-hooks.sh: установить pre-commit hook.
+- make build: пересобрать артефакт.
+- make check: проверить соответствие источникам.
+- make test: запустить тесты.
+- make lint: проверить контракт и скрипты.
+- make status TARGETS="...": показать состояние.
+- make sync TARGETS="...": обновить цели; DRY_RUN=1 для предпросмотра.
+- make rollback TARGETS="...": восстановить резервную копию.
+- scripts/new-project-memory.sh DIR: создать AGENTS.md проекта.
 
-Цели задаются аргументами или AGENTS_TARGETS; без них sync не запускается. Синхронизация атомарная, сохраняет режим, поддерживает симлинки, хранит до пяти bak и проверяет cmp. В /root/.config/opencode AGENTS.md добавлен в .gitignore и удалён из индекса; источник правил остаётся здесь.
+Цели sync обязательны. Они передаются аргументами или через AGENTS_TARGETS; без них sync не запускается. Синхронизация атомарная, сохраняет режим и симлинки, хранит до пяти bak и проверяет cmp. В /root/.config/opencode AGENTS.md добавлен в .gitignore и удалён из индекса; источник правил остаётся здесь.
 
 ## Память
 
@@ -30,3 +36,4 @@
 ## История
 
 - 2026-12-07: выделен AGENTS.generated.md; из глобальных правил удалены Gradle, IDA/Ghidra и dev/prod; добавлены доказательства, MCP, разделение памяти и стиль.
+- 2026-12-07: добавлены status, rollback, lint-contract, режимы sync, тесты, Makefile, шаблон и документация.

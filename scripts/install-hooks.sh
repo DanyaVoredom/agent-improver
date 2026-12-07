@@ -17,7 +17,7 @@ cat > "$HOOK" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
-exec "$ROOT/scripts/check-agents.sh"
+exec make -C "$ROOT" lint
 EOF
 chmod +x "$HOOK"
 echo "installed: $HOOK"
