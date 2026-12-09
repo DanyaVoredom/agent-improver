@@ -34,13 +34,15 @@
     "paste": "compact"
   },
   "terminal": {
-    "title": true,
+    "title": false,
     "copy": "manual"
   },
   "animations": false,
   "mouse": true,
   "highlights": true,
   "attention": {
-    "notifications": false
+    "notifications": true,
+    "sound": true,
+    "volume": 1
   }
 }
