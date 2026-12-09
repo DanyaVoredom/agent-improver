@@ -8,9 +8,7 @@
     "servers": {
       "chrome-devtools": {
         "command": [
-          "npx",
-          "-y",
-          "chrome-devtools-mcp@latest",
+          "/root/.local/share/opencode/mcp/chrome-devtools/node_modules/.bin/chrome-devtools-mcp",
           "--headless",
           "--isolated",
           "--executablePath",
@@ -31,8 +29,12 @@
         "url": "https://mcp.cloudflare.com/mcp"
       },
       "context7": {
-        "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
-        "disabled": true,
+        "command": [
+          "/root/.local/share/opencode/mcp/context7/node_modules/.bin/context7-mcp"
+        ],
+        "cwd": "/root",
+        "pool": true,
+        "protocol": "2026-07-28",
         "type": "local",
         "timeout": {
           "startup": 120000,
@@ -40,7 +42,7 @@
         }
       },
       "deepwiki": {
-        "disabled": true,
+        "protocol": "legacy",
         "type": "remote",
         "url": "https://mcp.deepwiki.com/mcp"
       },
@@ -58,10 +60,13 @@
         "type": "local"
       },
       "memory": {
-        "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
+        "command": [
+          "/root/.local/share/opencode/mcp/memory/node_modules/.bin/mcp-server-memory"
+        ],
         "environment": {
           "MEMORY_FILE_PATH": "/root/.local/share/opencode/memory/memory.json"
         },
+        "protocol": "legacy",
         "type": "local",
         "timeout": {
           "startup": 120000,
@@ -75,9 +80,7 @@
       },
       "playwright": {
         "command": [
-          "npx",
-          "-y",
-          "@playwright/mcp@latest",
+          "/root/.local/share/opencode/mcp/playwright/node_modules/.bin/playwright-mcp",
           "--executable-path",
           "/usr/bin/chromium",
           "--no-sandbox",
@@ -88,7 +91,6 @@
         "disabled": true
       },
       "serena": {
-        "disabled": true,
         "command": [
           "/usr/local/bin/serena",
           "start-mcp-server",
@@ -4228,7 +4230,7 @@
       "disabled": true
     }
   },
-  "update": "notify",
+  "update": "disable",
   "references": {
     "danyai": {
       "path": "/root/projects/DanyAI",

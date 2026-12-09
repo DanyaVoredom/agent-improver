@@ -32,4 +32,7 @@ description: Validate and maintain the root OpenCode configuration, MCP connecti
 ## Defaults
 
 - MCP on: context7, deepwiki, memory, serena.
-- MCP off unless the task needs them: cloudflare, ghidra, frida, playwright, chrome-devtools.
+- MCP off unless the task needs them: chrome-devtools, cloudflare, frida, ghidra, opencode_console, playwright.
+- npm-based MCPs run from /root/.local/share/opencode/mcp; update them there explicitly.
+- Link scripts/opencode to /root/.local/bin/opencode to start the local model catalog gateway. The gateway contacts models.opencode.ai over Wi-Fi and preserves the cached catalog on mobile data.
+- The launcher sets OPENCODE_MODELS_URL to http://127.0.0.1:49375. If the managed service is started separately, set the same value in its environment and remove any previous OPENCODE_DISABLE_MODELS_FETCH setting.
