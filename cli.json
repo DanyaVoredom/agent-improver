@@ -35,14 +35,14 @@
   },
   "terminal": {
     "title": false,
-    "copy": "manual"
+    "copy": "select"
   },
   "animations": false,
   "mouse": true,
   "highlights": true,
   "attention": {
-    "notifications": true,
-    "sound": true,
+    "notifications": false,
+    "sound": false,
     "volume": 1
   }
 }
