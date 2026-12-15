@@ -33,6 +33,9 @@
           "/root/.local/share/opencode/mcp/context7/node_modules/.bin/context7-mcp"
         ],
         "cwd": "/root",
+        "environment": {
+          "CONTEXT7_API_KEY": "{file:/root/.config/opencode/context7.key}"
+        },
         "pool": true,
         "protocol": "2026-07-28",
         "type": "local",
@@ -121,7 +124,8 @@
   "automations": false,
   "plugins": [
     "/root/.config/opencode/plugins/no-worktree",
-    "/root/.config/opencode/plugins/folder-title"
+    "/root/.config/opencode/plugins/folder-title",
+    "oh-my-opencode-slim"
   ],
   "providers": {
     "agentrouter-anthropic": {
@@ -4282,6 +4286,38 @@
     "aabench": {
       "path": "/root/projects/AABenchParser",
       "description": "Парсер AABench"
+    },
+    "agent-evo": {
+      "path": "/root/projects/AgentEvo",
+      "description": "Проект AgentEvo"
+    },
+    "danyft": {
+      "path": "/root/projects/DanyFT",
+      "description": "Файнтюнинг DanyLLM"
+    },
+    "danyscoot": {
+      "path": "/root/projects/DanyScoot",
+      "description": "BLE-приложение для самокатов Urent"
+    },
+    "danystandoff2": {
+      "path": "/root/projects/DanyStandoff2External",
+      "description": "Внешний оверлей Standoff 2 (DanyExternal)"
+    },
+    "danytanksblitz": {
+      "path": "/root/projects/DanyTanksBlitzExternal",
+      "description": "Внешний оверлей Tanks Blitz"
+    },
+    "danywarships": {
+      "path": "/root/projects/DanyWarships",
+      "description": "Мод-меню для Battle of Warships"
+    },
+    "alfa-abuse": {
+      "path": "/root/projects/alfa-abuse",
+      "description": "Инструменты для игр Альфа-Банка"
+    },
+    "ollietube": {
+      "path": "/root/projects/ollietube",
+      "description": "Проект ollietube"
     },
     "opencode-config": {
       "path": "/root/.config/opencode",
