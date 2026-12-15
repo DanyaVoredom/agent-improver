@@ -7,13 +7,14 @@
 - Context7 настроен; всего 42 каталога скиллов, 35 внешних и 7 локальных. Установлены инструменты: Node.js 26.15.0, cf 1.1.0, cloudflare 1.1.0, wrangler 4.173.1, lighthouse 13.8.0, playwright 1.66.0 с Chromium 160.0.8195.19, Python anthropic 2.21.0, mcp 1.30.0 с CLI. `claude` (Claude Code) не установлен по требованию.
 - Обновлены локальные заметки скиллов cf-cli, wrangler, mcp-builder, browser-automation, cloudflare и документы `analysis/skills-sources.md`, `analysis/agent-improvement-audit.md`.
 - Установлен плагин OpenCode oh-my-opencode-slim 3.0.9. Добавлен в `plugins` в `/root/.config/opencode/opencode.json`, создан `/root/.config/opencode/oh-my-opencode-slim.json`.
+- Установлен плагин `@tarquinen/opencode-dcp@latest` (3.2.2). Добавлен в `plugins` через `opencode plugin add`, при первом запуске создан `/root/.config/opencode/dcp.jsonc`.
 - Активный пресет `opencode-go` настроен пользователем: orchestrator `openai/gpt-6.3-astra#low`, oracle `openai/gpt-6.3-astra#high`, explorer `opencode-go/deepseek-v4.1-flash#high`, designer `opencode-go/gpt-6-luna`, fixer `openai/gpt-6.3-astra#medium`. Observer удалён из пресета и отключён. Council не настраивался.
 - Обновлены `analysis/opencode-plugins-overview.md`, `analysis/skills-sources.md` и memory MCP.
 
 ## Проверено
 
 - `config-check.sh`: all checks passed.
-- `opencode plugin list`: oh-my-opencode-slim 3.0.9 загружен вместе с локальными folder-title и no-worktree.
+- `opencode plugin list`: oh-my-opencode-slim 3.0.9 и opencode-dcp 3.2.2 загружены вместе с локальными folder-title и no-worktree; DCP создал `dcp.jsonc`, ошибок загрузки в логе нет.
 - `oh-my-opencode-slim doctor`: конфиг валиден, активный пресет opencode-go.
 - Пять агентов orchestrator, oracle, explorer, designer, fixer ответили OK на короткий запрос через текущий сервис.
 - Модели openai/gpt-6.3-astra#low, #high, #medium и opencode-go/deepseek-v4.1-flash#high, opencode-go/gpt-6-luna проверены отдельно.

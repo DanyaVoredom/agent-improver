@@ -125,7 +125,8 @@
   "plugins": [
     "/root/.config/opencode/plugins/no-worktree",
     "/root/.config/opencode/plugins/folder-title",
-    "oh-my-opencode-slim"
+    "oh-my-opencode-slim",
+    "@tarquinen/opencode-dcp@latest"
   ],
   "providers": {
     "agentrouter-anthropic": {
