@@ -44,4 +44,4 @@
 - MCP `gh_grep` (mcp.grep.app) приходил от oh-my-opencode-slim и исчез вместе с плагином; остальные MCP не тронуты, context7 остаётся глобально.
 - Проверено: `opencode plugin list` показывает только folder-title и no-worktree; `opencode mcp list` без gh_grep; JSON валиден.
 - 2026-12-17: удалены все Cloudflare-скиллы (cf-cli, cloudflare, cloudflare-ops, web-perf, workers-best-practices, wrangler), осталось 36 скиллов; удалена MCP-запись cloudflare из `opencode.json`. Активные MCP: context7, deepwiki, memory, serena. `config-check.sh`: all checks passed.
-- 2026-12-17 закрытие сессии: активные MCP context7, deepwiki, memory, serena признаны нужными, конфиг MCP не меняется. Изменения закоммичены и отправлены; посторонняя правка `skills/opencode-maintenance/SKILL.md` не включена в коммит.
+- 2026-12-17 закрытие сессии: активные MCP context7, deepwiki, memory, serena признаны нужными, конфиг MCP не меняется. Изменения закоммичены и отправлены в github main: 55869bc (плагины, Cloudflare-скиллы и MCP) и b553a6a (заметка о remote в opencode-maintenance). Рабочее дерево чистое.
