@@ -21,13 +21,6 @@
         "type": "local",
         "disabled": true
       },
-      "cloudflare": {
-        "disabled": true,
-        "pool": true,
-        "protocol": "2026-07-28",
-        "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp"
-      },
       "context7": {
         "command": [
           "/root/.local/share/opencode/mcp/context7/node_modules/.bin/context7-mcp"
@@ -124,9 +117,7 @@
   "automations": false,
   "plugins": [
     "/root/.config/opencode/plugins/no-worktree",
-    "/root/.config/opencode/plugins/folder-title",
-    "oh-my-opencode-slim",
-    "@tarquinen/opencode-dcp@latest"
+    "/root/.config/opencode/plugins/folder-title"
   ],
   "providers": {
     "agentrouter-anthropic": {

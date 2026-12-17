@@ -33,6 +33,15 @@
 
 ## Осталось и следующий шаг
 
-- Изменения `oh-my-opencode-slim.json`, документации и `analysis/session-state.md` для пресетов и переименования в `hybrid` закоммичены (`51d1246`) и отправлены в `github` и `codeberg` (`main`). Удаление observer из `go-only` и обновление документации закоммичены и отправлены в оба remote в рамках `//push` при закрытии сессии.
+- Изменения `oh-my-opencode-slim.json`, документации и `analysis/session-state.md` для пресетов и переименования в `hybrid` закоммичены (`51d1246`) и отправлены в `github` (`main`). Удаление observer из `go-only` и обновление документации закоммичены и отправлены в `github` в рамках `//push` при закрытии сессии.
 - Известные ограничения скиллов зафиксированы в `analysis/skills-sources.md`; обязательных правок нет.
 - Полезные документы: `analysis/opencode-plugins-overview.md`, `analysis/skills-sources.md`, `analysis/agent-improvement-audit.md`.
+
+# 2026-12-17: удаление плагинов
+
+- Удалены из `plugins` в `opencode.json` плагины `@tarquinen/opencode-dcp@latest` (3.2.2) и `oh-my-opencode-slim` (3.0.9) через `opencode plugin remove`.
+- Удалены их конфиги: `/root/.config/opencode/dcp.jsonc` и `/root/.config/opencode/oh-my-opencode-slim.json`.
+- MCP `gh_grep` (mcp.grep.app) приходил от oh-my-opencode-slim и исчез вместе с плагином; остальные MCP не тронуты, context7 остаётся глобально.
+- Проверено: `opencode plugin list` показывает только folder-title и no-worktree; `opencode mcp list` без gh_grep; JSON валиден.
+- 2026-12-17: удалены все Cloudflare-скиллы (cf-cli, cloudflare, cloudflare-ops, web-perf, workers-best-practices, wrangler), осталось 36 скиллов; удалена MCP-запись cloudflare из `opencode.json`. Активные MCP: context7, deepwiki, memory, serena. `config-check.sh`: all checks passed.
+- 2026-12-17 закрытие сессии: активные MCP context7, deepwiki, memory, serena признаны нужными, конфиг MCP не меняется. Изменения закоммичены и отправлены; посторонняя правка `skills/opencode-maintenance/SKILL.md` не включена в коммит.

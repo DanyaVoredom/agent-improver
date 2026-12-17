@@ -16,11 +16,10 @@
 | obra/superpowers         | 522986dabe61 | brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans, finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers, verification-before-completion, writing-plans, writing-skills |
 | mattpocock/skills        | 665a2d04a818 | code-review, codebase-design, domain-modeling, handoff, research                                                                                                                                                                                                                                                                                      |
 | anthropics/skills        | c82f95bc9d46 | frontend-design, mcp-builder, skill-creator                                                                                                                                                                                                                                                                                                           |
-| cloudflare/skills        | 26a7b484ceb2 | cf-cli, cloudflare, web-perf, workers-best-practices, wrangler                                                                                                                                                                                                                                                                                        |
 | superagent-ai/skills     | 0da315b873ed | authz-security, repo-security-posture, skill-security, supply-chain-security, vulnerability-triage                                                                                                                                                                                                                                                    |
 | vercel-labs/agent-skills | 18e8440f8e9e | web-design-guidelines, writing-guidelines                                                                                                                                                                                                                                                                                                             |
 
-Всего 35 внешних скиллов и 7 локальных: android-apk-re, browser-automation, cloudflare-ops, frida-dynamic, ghidra-static, java-re, opencode-maintenance.
+Всего 30 внешних скиллов и 6 локальных: android-apk-re, browser-automation, frida-dynamic, ghidra-static, java-re, opencode-maintenance. 2026-12-17 удалены все cloudflare-скиллы: cf-cli, cloudflare, cloudflare-ops, web-perf, workers-best-practices, wrangler.
 
 ## Инструменты хоста
 
@@ -84,3 +83,7 @@
 - `claude` не установлен по требованию. Остальные скиллы его не требуют; только опциональный цикл `claude -p` в skill-creator остаётся недоступным.
 - `gh` установлен и авторизован под аккаунтом DanyaVoredom. `GITHUB_TOKEN` сохранён в `/root/.config/opencode/service.json`; текущий фоновый сервис подхватит его после перезапуска.
 - Изменения конфигурации и скиллов не закоммичены. Следующий шаг: проверить дифф и при необходимости выполнить `//push`.
+
+## 2026-12-17
+
+- Удалены все Cloudflare-скиллы: cf-cli, cloudflare, cloudflare-ops, web-perf, workers-best-practices, wrangler. Осталось 36 скиллов. Убраны плагины oh-my-opencode-slim и opencode-dcp, MCP gh_grep и cloudflare.
