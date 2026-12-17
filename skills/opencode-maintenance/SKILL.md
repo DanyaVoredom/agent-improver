@@ -139,7 +139,7 @@ The config directory is a git repository:
     git -C /root/.config/opencode status --short
     git -C /root/.config/opencode remote -v
 
-Remotes: codeberg and github. .gitignore excludes service.json, AGENTS.md, key files and backups. Commit only intended config or skill changes. Do not commit secrets, logs, databases or MCP node_modules.
+Remote: github. .gitignore excludes service.json, AGENTS.md, key files and backups. Commit only intended config or skill changes. Do not commit secrets, logs, databases or MCP node_modules.
 
 ## Troubleshooting order
 
