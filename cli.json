@@ -6,7 +6,7 @@
   },
   "session": {
     "sidebar": "hide",
-    "scrollbar": true,
+    "scrollbar": false,
     "grouping": "auto",
     "verbosity": "low",
     "image_preview": true,
