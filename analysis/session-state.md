@@ -45,3 +45,26 @@
 - Проверено: `opencode plugin list` показывает только folder-title и no-worktree; `opencode mcp list` без gh_grep; JSON валиден.
 - 2026-12-17: удалены все Cloudflare-скиллы (cf-cli, cloudflare, cloudflare-ops, web-perf, workers-best-practices, wrangler), осталось 36 скиллов; удалена MCP-запись cloudflare из `opencode.json`. Активные MCP: context7, deepwiki, memory, serena. `config-check.sh`: all checks passed.
 - 2026-12-17 закрытие сессии: активные MCP context7, deepwiki, memory, serena признаны нужными, конфиг MCP не меняется. Изменения закоммичены и отправлены в github main: 55869bc (плагины, Cloudflare-скиллы и MCP) и b553a6a (заметка о remote в opencode-maintenance). Рабочее дерево чистое.
+
+# 2026-12-17: перенос с Codeberg на GitHub
+
+- Все проектные remotes Codeberg удалены; GitHub remotes переименованы в origin (кроме YukinoAPI origin heratxd).
+- Глобальный credential-блок codeberg и строка Codeberg в `~/.git-credentials` удалены; в этом репозитории remote codeberg удалён, skill обновлён.
+- DanyAPI GitHub Pages включён из prod/docs: https://danyavoredom.github.io/DanyAPI/ (200); CI зелёный.
+- DE `/opt/DanyVPN` origin переключён на GitHub, `git fetch origin prod` прошёл; `/opt/mtprotoproxy` Codeberg remote и Codeberg credential на DE удалены. J1 не трогали.
+- Следующий шаг: Codeberg-аккаунт можно удалять; проектные AGENTS содержат состояние по каждому репозиторию.
+
+# 2026-12-17: удаление репозиториев Codeberg
+
+- Через Codeberg API с токеном из DE `/root/.git-credentials-dany` удалены все 13 репозиториев аккаунта DanyaVoredom: AABenchParser, cdn, DanyAI, DanyAPI, DanyBOT, DanyScoot, DanyStandoff2External, DanyStars, DanyVPN, DanyWarships, Metadata-Worker, opencode-config, VK. Все DELETE вернули 204; `/user/repos` показывает 0, публичный список 0.
+- DanyStars не имел копии на GitHub (удалён оттуда ранее по запросу) и удалён с Codeberg вместе с остальными. Аккаунт Codeberg теперь можно удалить.
+- На DE очищен `/root/.git-credentials-dany` (строка Codeberg удалена, GitHub оставлена); `/root/DanyBOT` origin переключён на GitHub и успешно fetch (origin/dev 8eb222d).
+
+# 2026-12-17: автообновления MCP, OpenCode, каталога и скиллов
+
+- `opencode.json`: `update` стал `auto`; npm-MCP (`context7`, `memory`, а также отключённые `playwright`, `chrome-devtools`) переведены на `/root/.local/bin/npx -y <package>@latest`; `serena` переведена на `/root/.local/bin/uvx --refresh --from serena-agent@latest serena ...` и получила startup timeout 120000/catalog 60000.
+- `scripts/models-network.py`: проверка Wi-Fi и Android-сети удалена, каталог моделей всегда проксируется в `models.opencode.ai` (при сетевой ошибке 502 и откат OpenCode на кэш). Старый процесс шлюза заменён, health 204, `/api.json` возвращает 200.
+- `scripts/update-skills.py` + `scripts/skills-sources.json`: ежедневное фоновое автообновление 30 внешних скиллов из 5 репозиториев через `scripts/opencode` (`setsid`, stamp, `flock`, лог и состояние в `~/.local/state/opencode`). Локальные правки сохраняются 3-way merge через `git merge-file`; конфликты оставляют локальный файл и пишутся в лог. Локальные 6 скиллов не обновляются.
+- Обновлены `skills/opencode-maintenance/SKILL.md`, `analysis/skills-sources.md`, `analysis/startup-traffic.md`.
+- Проверено: `opencode mcp list` — context7, deepwiki, memory, serena connected; версии context7 4.9.14, memory 2.2.3, serena 2.1.0; `config-check.sh` — all checks passed; `opencode --version` v2.6.3 (последний релиз); автообновление скиллов запускается из wrapper и доходит до конца лога.
+- Изменения конфигурации, скриптов и документации закоммичены и отправлены в github main; ранее изменённый `cli.json` включён отдельным коммитом. Остальные кандидаты автообновления: глобальные npm/uv-инструменты, Node.js, apt/Termux-пакеты, внешние плагины OpenCode (сейчас только локальные), локальные скиллы/агенты и бинарники frida/ghidra обновляются вручную.

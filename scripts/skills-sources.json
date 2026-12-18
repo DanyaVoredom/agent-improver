@@ -1,0 +1,64 @@
+{
+  "repos": {
+    "obra/superpowers": {
+      "url": "https://github.com/obra/superpowers.git",
+      "initial_commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "skills": {
+        "brainstorming": "skills/brainstorming",
+        "diagnosing-superpowers": "skills/diagnosing-superpowers",
+        "dispatching-parallel-agents": "skills/dispatching-parallel-agents",
+        "executing-plans": "skills/executing-plans",
+        "finishing-a-development-branch": "skills/finishing-a-development-branch",
+        "receiving-code-review": "skills/receiving-code-review",
+        "requesting-code-review": "skills/requesting-code-review",
+        "subagent-driven-development": "skills/subagent-driven-development",
+        "systematic-debugging": "skills/systematic-debugging",
+        "test-driven-development": "skills/test-driven-development",
+        "using-git-worktrees": "skills/using-git-worktrees",
+        "using-superpowers": "skills/using-superpowers",
+        "verification-before-completion": "skills/verification-before-completion",
+        "writing-plans": "skills/writing-plans",
+        "writing-skills": "skills/writing-skills"
+      }
+    },
+    "mattpocock/skills": {
+      "url": "https://github.com/mattpocock/skills.git",
+      "initial_commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "skills": {
+        "code-review": "skills/engineering/code-review",
+        "codebase-design": "skills/engineering/codebase-design",
+        "domain-modeling": "skills/engineering/domain-modeling",
+        "research": "skills/engineering/research",
+        "handoff": "skills/productivity/handoff"
+      }
+    },
+    "anthropics/skills": {
+      "url": "https://github.com/anthropics/skills.git",
+      "initial_commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "skills": {
+        "frontend-design": "skills/frontend-design",
+        "mcp-builder": "skills/mcp-builder",
+        "skill-creator": "skills/skill-creator"
+      }
+    },
+    "superagent-ai/skills": {
+      "url": "https://github.com/superagent-ai/skills.git",
+      "initial_commit": "0da315b873ed141025fa601ed6e0ebe0c878d5af",
+      "skills": {
+        "authz-security": "skills/authz-security",
+        "repo-security-posture": "skills/repo-security-posture",
+        "skill-security": "skills/skill-security",
+        "supply-chain-security": "skills/supply-chain-security",
+        "vulnerability-triage": "skills/vulnerability-triage"
+      }
+    },
+    "vercel-labs/agent-skills": {
+      "url": "https://github.com/vercel-labs/agent-skills.git",
+      "initial_commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "skills": {
+        "web-design-guidelines": "skills/web-design-guidelines",
+        "writing-guidelines": "skills/writing-guidelines"
+      }
+    }
+  }
+}

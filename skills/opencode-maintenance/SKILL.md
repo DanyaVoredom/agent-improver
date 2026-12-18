@@ -83,7 +83,8 @@ Current defaults:
 
 - On: context7 (local, protocol 2026-07-28, pool true, API key from file), deepwiki (legacy remote), memory (legacy local, MEMORY_FILE_PATH), serena (local, protocol 2026-07-28).
 - Off: chrome-devtools, cloudflare, frida, ghidra, opencode_console, playwright.
-- npm-based MCPs run from /root/.local/share/opencode/mcp/<server>/node_modules/.bin. Update them explicitly; do not rely on npx at startup.
+- npm-based MCPs use `/root/.local/bin/npx -y <package>@latest`; serena uses `uvx --refresh --from serena-agent@latest`. Versions refresh when the MCP process starts. Local frida/ghidra binaries stay manual.
+- `update=auto` enables OpenCode application updates; restart the service to activate an installed update.
 - Local servers set cwd /root where needed and have startup and catalog timeouts.
 - After enabling a server, verify its tools appear. After the task, return it to the previous disabled state.
 
@@ -107,6 +108,7 @@ External skills from skills.sh:
 - Install selected skills: npx -y skills add <owner/repo> -g --copy -y --no-lockfile --no-telemetry --no-config --skill <name>
 - The skills.sh API requires a Vercel OIDC token. The public leaderboard pages include embedded rankings and are readable without auth.
 - Imported skills may reference upstream skills that are not installed. Check cross-references and patch missing skill links or tool assumptions for this host.
+- Auto-update: `scripts/update-skills.py` runs daily in the background from `scripts/opencode`. Manifest: `scripts/skills-sources.json`; state: `~/.local/state/opencode/skills-upstream.json`; log: `~/.local/state/opencode/skills-update.log`. It uses `git merge-file` against the previous upstream commit so local edits survive; conflicts keep the local file and are logged.
 
 Validation rules for edits:
 
@@ -127,9 +129,8 @@ Validation rules for edits:
 ## Model catalog gateway
 
 - scripts/opencode starts the local gateway and the agent. The service env in service.json sets OPENCODE_MODELS_URL to http://127.0.0.1:49375.
-- scripts/models-network.py serves the catalog and checks the real network path, including the Termux SSH bridge and Android connectivity.
-- External catalog requests only over Wi-Fi. Otherwise the cached or built-in catalog is used.
-- update=disable controls application update checks separately from the catalog.
+- scripts/models-network.py proxies the catalog request upstream without network-type restrictions; on upstream network failure it returns 502 and OpenCode falls back to cached or built-in data.
+- update=auto controls application update checks separately from the catalog.
 - If the gateway is not running, the catalog falls back. Do not remove OPENCODE_MODELS_URL without checking the launcher.
 
 ## Git
