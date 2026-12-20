@@ -58,7 +58,7 @@ Changelog: один раз в конце, только при изменения
 
 ## Команды
 
-Глобальные команды OpenCode: `/check`, `/close`, `/fix`, `/improve`, `/optimize`, `/push`, `/suggest`, `/yolo`. Шаблоны синхронизируются из блока ниже в `commands/`.
+Глобальные команды OpenCode: `/check`, `/close`, `/fix`, `/improve`, `/optimize`, `/push`, `/suggest`, `/yolo`. Шаблоны команд ниже входят в текст AGENTS.md и синхронизируются в `commands/`.
 
 <!-- commands:start -->
 

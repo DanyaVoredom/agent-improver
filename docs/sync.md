@@ -29,7 +29,7 @@
 
 ## Команды OpenCode
 
-Шаблоны команд хранятся в contract.md между маркерами `<!-- commands:start -->` и `<!-- commands:end -->`; краткое описание задаётся комментарием `<!-- description: ... -->` и попадает в frontmatter команды. В AGENTS.generated.md этот блок не попадает, там остаётся только список имён. sync извлекает шаблоны через scripts/render-commands.sh в `<каталог цели>/commands/<name>.md`; для цели /root/.config/opencode/AGENTS.md это /root/.config/opencode/commands. status показывает состояние команд рядом с целью.
+Шаблоны команд хранятся в contract.md между маркерами `<!-- commands:start -->` и `<!-- commands:end -->`; краткое описание задаётся комментарием `<!-- description: ... -->` и попадает в frontmatter команды. Шаблоны команд входят в AGENTS.generated.md и глобальный AGENTS.md как текст, без служебных комментариев. sync извлекает шаблоны через scripts/render-commands.sh в `<каталог цели>/commands/<name>.md`; для цели /root/.config/opencode/AGENTS.md это /root/.config/opencode/commands. status показывает состояние команд рядом с целью.
 
 ## Резервные копии
 

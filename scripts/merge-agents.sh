@@ -15,9 +15,8 @@ done
 
 {
   awk '
-  /^<!-- commands:start -->$/ { skip = 1; next }
-  /^<!-- commands:end -->$/ { skip = 0; next }
-  skip { next }
+  /^<!-- commands:(start|end) -->$/ { pending = ""; next }
+  /^<!-- description: .* -->$/ { sub(/\n$/, "", pending); next }
   /^$/ { pending = pending "\n"; next }
   { if (started) printf "%s", pending; pending = ""; print; started = 1 }
 ' "$CONTRACT"
