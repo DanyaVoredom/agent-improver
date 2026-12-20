@@ -30,6 +30,10 @@ if grep -nE '\b(Gradle|IDA|Ghidra)\b|\bdev\b|\bprod\b' "$ROOT/contract.md" "$ROO
   fail "project-specific rules found in global contract"
 fi
 
+if ! grep -q '^<!-- commands:start -->$' "$ROOT/contract.md" || ! grep -q '^<!-- commands:end -->$' "$ROOT/contract.md"; then
+  fail "contract.md is missing commands markers"
+fi
+
 duplicates="$(grep -h '^- ' "$ROOT/contract.md" "$ROOT/capabilities.md" | sort | uniq -d)"
 if [ -n "$duplicates" ]; then
   printf '%s\n' "$duplicates" | sed 's/^/lint: duplicate rule: /' >&2

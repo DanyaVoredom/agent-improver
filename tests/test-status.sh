@@ -11,7 +11,7 @@ bash "$fixture/scripts/merge-agents.sh"
 target_dir="$fixture/target"
 mkdir -p "$target_dir"
 target="$target_dir/AGENTS.md"
-cp "$fixture/AGENTS.generated.md" "$target"
+bash "$fixture/scripts/sync-agents.sh" "$target"
 
 config_dir="$fixture/config"
 mkdir -p "$config_dir"

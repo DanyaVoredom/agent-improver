@@ -6,11 +6,16 @@ SOURCE="$ROOT/AGENTS.generated.md"
 MODE="sync"
 TARGETS=()
 TMP_FILES=()
+TMP_DIRS=()
 
 cleanup() {
   local file
+  local dir
   for file in "${TMP_FILES[@]}"; do
     rm -f -- "$file"
+  done
+  for dir in "${TMP_DIRS[@]}"; do
+    rm -rf -- "$dir"
   done
 }
 trap cleanup EXIT
@@ -21,11 +26,13 @@ Usage: sync-agents.sh [--check|--dry-run] TARGET...
        AGENTS_TARGETS=path1:path2 sync-agents.sh [--check|--dry-run]
 
 Modes:
-  default     rebuild AGENTS.generated.md, back up and update targets
-  --check     verify generated file and targets are current; no writes
+  default     rebuild AGENTS.generated.md, back up and update targets and commands/
+  --check     verify generated file, targets and commands are current; no writes
   --dry-run   show what would change; no writes
 
 Targets are required. Pass paths as arguments or set AGENTS_TARGETS.
+For AGENTS.md targets, command templates from contract.md are synced to
+commands/ next to the target.
 EOF
 }
 
@@ -81,6 +88,10 @@ if [ "${#TARGETS[@]}" -eq 0 ]; then
   exit 1
 fi
 
+COMMANDS_TMP="$(mktemp -d)"
+TMP_DIRS+=("$COMMANDS_TMP")
+bash "$ROOT/scripts/render-commands.sh" "$COMMANDS_TMP"
+
 if [ "$MODE" = "sync" ]; then
   "$ROOT/scripts/merge-agents.sh"
 else
@@ -94,6 +105,107 @@ resolve_target() {
   else
     printf '%s\n' "$target"
   fi
+}
+
+commands_dir_for() {
+  local target_file="$1"
+  if [ "$(basename "$target_file")" != "AGENTS.md" ]; then
+    return 1
+  fi
+  printf '%s/commands\n' "$(dirname "$target_file")"
+}
+
+inspect_commands() {
+  local commands_dir="$1"
+  local command
+  local name
+  local target
+  local failed=0
+  for command in "$COMMANDS_TMP"/*.md; do
+    [ -f "$command" ] || continue
+    name="$(basename "$command")"
+    target="$commands_dir/$name"
+    if [ ! -f "$target" ]; then
+      if [ "$MODE" = "check" ]; then
+        echo "missing command: $target" >&2
+        failed=1
+      else
+        echo "would create command: $target"
+      fi
+    elif ! cmp -s "$command" "$target"; then
+      if [ "$MODE" = "check" ]; then
+        echo "outdated command: $target" >&2
+        failed=1
+      else
+        echo "would update command: $target"
+      fi
+    fi
+  done
+  return "$failed"
+}
+
+sync_command() {
+  local source="$1"
+  local target="$2"
+  local dir
+  local base
+  local backup
+  local old
+  local tmp
+  dir="$(dirname "$target")"
+  base="$(basename "$target")"
+
+  if [ -f "$target" ]; then
+    if cmp -s "$source" "$target"; then
+      return 0
+    fi
+    backup="$(mktemp "$target.bak.XXXXXXXX")"
+    if ! cp -p "$target" "$backup"; then
+      rm -f -- "$backup"
+      return 1
+    fi
+    while IFS= read -r old; do
+      rm -f -- "$old"
+    done < <(
+      find "$dir" -maxdepth 1 -name "$base.bak.*" -printf '%T@ %p\n' \
+        | sort -rn \
+        | tail -n +6 \
+        | cut -d' ' -f2-
+    )
+  fi
+
+  tmp="$(mktemp "$dir/.$base.XXXXXXXX")"
+  TMP_FILES+=("$tmp")
+  if ! cp -p "$source" "$tmp"; then
+    return 1
+  fi
+  if [ -f "$target" ]; then
+    chmod --reference="$target" "$tmp"
+  fi
+  if ! mv -f "$tmp" "$target"; then
+    return 1
+  fi
+  if ! cmp -s "$source" "$target"; then
+    echo "verify failed: $target" >&2
+    return 1
+  fi
+  echo "updated command: $target"
+  return 0
+}
+
+sync_commands() {
+  local commands_dir="$1"
+  local command
+  local target
+  mkdir -p "$commands_dir"
+  for command in "$COMMANDS_TMP"/*.md; do
+    [ -f "$command" ] || continue
+    target="$commands_dir/$(basename "$command")"
+    if ! sync_command "$command" "$target"; then
+      return 1
+    fi
+  done
+  return 0
 }
 
 inspect_target() {
@@ -193,10 +305,21 @@ for target in "${TARGETS[@]}"; do
       failed=1
       break
     fi
+    if commands_dir="$(commands_dir_for "$(resolve_target "$target")")"; then
+      if ! sync_commands "$commands_dir"; then
+        failed=1
+        break
+      fi
+    fi
     updated=1
   else
     if ! inspect_target "$target"; then
       failed=1
+    fi
+    if commands_dir="$(commands_dir_for "$(resolve_target "$target")")"; then
+      if ! inspect_commands "$commands_dir"; then
+        failed=1
+      fi
     fi
   fi
 done

@@ -86,6 +86,7 @@ make_fixture() {
   cp "$ROOT/capabilities.md" "$dir/capabilities.md"
   cp "$ROOT/scripts/merge-agents.sh" "$dir/scripts/"
   cp "$ROOT/scripts/check-agents.sh" "$dir/scripts/"
+  cp "$ROOT/scripts/render-commands.sh" "$dir/scripts/"
   cp "$ROOT/scripts/sync-agents.sh" "$dir/scripts/"
   cp "$ROOT/scripts/rollback-agents.sh" "$dir/scripts/"
   chmod +x "$dir/scripts/"*.sh

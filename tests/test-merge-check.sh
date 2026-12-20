@@ -9,6 +9,8 @@ make_fixture "$fixture"
 
 bash "$fixture/scripts/merge-agents.sh"
 assert_file_exists "$fixture/AGENTS.generated.md"
+assert_file_contains "$fixture/AGENTS.generated.md" "Глобальные команды OpenCode"
+assert_cmd_fail "generated file should omit command bodies" grep -q "Проверь всё возможное" "$fixture/AGENTS.generated.md"
 assert_cmd_ok "check should pass after merge" bash "$fixture/scripts/check-agents.sh"
 
 printf '\n- temporary rule\n' >> "$fixture/contract.md"

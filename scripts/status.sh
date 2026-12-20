@@ -7,15 +7,18 @@ CONFIG_DIR="${OPENCODE_CONFIG_DIR:-/root/.config/opencode}"
 CONFIG_FILE="$CONFIG_DIR/opencode.json"
 TARGETS=()
 STATUS=0
+COMMANDS_TMP="$(mktemp -d)"
+
+trap 'rm -rf -- "$COMMANDS_TMP"' EXIT
 
 usage() {
   cat <<'EOF'
 Usage: status.sh [TARGET...]
        AGENTS_TARGETS=path1:path2 status.sh
 
-Checks the generated contract, optional sync targets, git repositories,
-pre-commit hook and MCP servers. Missing targets are reported but do not
-fail the check.
+Checks the generated contract, optional sync targets, their command
+templates, git repositories, pre-commit hook and MCP servers. Missing
+targets are reported but do not fail the check.
 EOF
 }
 
@@ -83,6 +86,8 @@ fi
 
 section "Targets"
 
+bash "$ROOT/scripts/render-commands.sh" "$COMMANDS_TMP"
+
 if [ "${#TARGETS[@]}" -eq 0 ]; then
   echo "not specified: pass targets or set AGENTS_TARGETS"
 else
@@ -100,6 +105,20 @@ else
     else
       echo "  outdated"
       STATUS=1
+    fi
+    if [ "$(basename "$target_file")" = "AGENTS.md" ]; then
+      commands_dir="$(dirname "$target_file")/commands"
+      commands_state="match"
+      for command in "$COMMANDS_TMP"/*.md; do
+        [ -f "$command" ] || continue
+        name="$(basename "$command")"
+        if [ ! -f "$commands_dir/$name" ] || ! cmp -s "$command" "$commands_dir/$name"; then
+          commands_state="outdated"
+          STATUS=1
+          break
+        fi
+      done
+      echo "  commands: $commands_state"
     fi
     echo "  mode: $(stat -c '%a' "$target_file"), backups: $(find "$(dirname "$target_file")" -maxdepth 1 -name "$(basename "$target_file").bak.*" | wc -l)"
   done

@@ -14,7 +14,13 @@ for file in "$CONTRACT" "$CAPABILITIES"; do
 done
 
 {
-  cat "$CONTRACT"
+  awk '
+  /^<!-- commands:start -->$/ { skip = 1; next }
+  /^<!-- commands:end -->$/ { skip = 0; next }
+  skip { next }
+  /^$/ { pending = pending "\n"; next }
+  { if (started) printf "%s", pending; pending = ""; print; started = 1 }
+' "$CONTRACT"
   printf '\n'
   cat "$CAPABILITIES"
 } > "$OUTPUT"
