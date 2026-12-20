@@ -20,6 +20,7 @@ assert_eq "600" "$(stat -c '%a' "$target")" "sync should preserve mode"
 assert_eq "1" "$(find "$target_dir" -maxdepth 1 -name 'AGENTS.md.bak.*' | wc -l | tr -d ' ')" "sync should create one backup"
 assert_file_exists "$target_dir/commands/check.md"
 assert_file_exists "$target_dir/commands/push.md"
+assert_file_contains "$target_dir/commands/check.md" "description: Проверить проект или область на проблемы"
 assert_file_contains "$target_dir/commands/check.md" "Проверь всё возможное"
 assert_file_contains "$target_dir/commands/push.md" "Создай коммит"
 

@@ -13,23 +13,32 @@ fi
 mkdir -p "$OUT"
 
 awk -v out="$OUT" '
-function flush(   i, n, file) {
+function flush(   i, n, start, file) {
   if (name == "") return
   n = count
   while (n > 0 && lines[n] == "") n--
-  if (n == 0) {
+  start = 1
+  while (start <= n && lines[start] == "") start++
+  if (start > n && desc == "") {
     name = ""
     count = 0
+    desc = ""
     return
   }
   file = out "/" name ".md"
-  for (i = 1; i <= n; i++) print lines[i] > file
+  if (desc != "") {
+    print "---" > file
+    print "description: " desc > file
+    print "---" > file
+  }
+  for (i = start; i <= n; i++) print lines[i] > file
   close(file)
   name = ""
   count = 0
+  desc = ""
   delete lines
 }
-BEGIN { inblock = 0; seen = 0; name = ""; count = 0 }
+BEGIN { inblock = 0; seen = 0; name = ""; count = 0; desc = "" }
 /^<!-- commands:start -->$/ { inblock = 1; seen = 1; next }
 /^<!-- commands:end -->$/ { inblock = 0; flush(); next }
 inblock && /^### \// {
@@ -42,6 +51,12 @@ inblock && /^### \// {
     exit 1
   }
   name = line
+  next
+}
+inblock && /^<!-- description: .* -->$/ {
+  desc = $0
+  sub(/^<!-- description: /, "", desc)
+  sub(/ -->$/, "", desc)
   next
 }
 inblock && name != "" {
