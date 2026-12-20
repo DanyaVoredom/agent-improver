@@ -124,7 +124,7 @@ else
   done
 fi
 
-section "cdn git"
+section "agent-improver git"
 
 if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
   echo "branch: $(git -C "$ROOT" branch --show-current)"

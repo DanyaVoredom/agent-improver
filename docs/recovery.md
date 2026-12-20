@@ -28,7 +28,7 @@
 Скопируй его в цель и проверь:
 
     cp -p /root/.config/opencode/AGENTS.md.bak.XXXXXXXX /root/.config/opencode/AGENTS.md
-    cmp /root/projects/cdn/AGENTS.generated.md /root/.config/opencode/AGENTS.md
+    cmp /root/projects/agent-improver/AGENTS.generated.md /root/.config/opencode/AGENTS.md
 
 ## Если глобальный файл устарел
 

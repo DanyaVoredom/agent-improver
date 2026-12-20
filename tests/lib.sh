@@ -18,7 +18,7 @@ trap cleanup EXIT
 
 new_tmp() {
   local dir
-  dir="$(mktemp -d /tmp/opencode/cdn-test.XXXXXX)"
+  dir="$(mktemp -d /tmp/opencode/agent-improver-test.XXXXXX)"
   TMP_DIRS+=("$dir")
   printf '%s\n' "$dir"
 }

@@ -37,7 +37,7 @@
 
 ## Конфигурация OpenCode
 
-Глобальный AGENTS.md в /root/.config/opencode не отслеживается git-репой конфига и добавлен в её .gitignore. Источник правил остаётся в репозитории cdn.
+Глобальный AGENTS.md в /root/.config/opencode не отслеживается git-репой конфига и добавлен в её .gitignore. Источник правил остаётся в репозитории agent-improver.
 
 ## MCP
 
