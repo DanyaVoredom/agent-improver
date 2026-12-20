@@ -1,6 +1,6 @@
 ---
 name: authz-security
-description: Review application source code for broken authorization — IDOR / Broken Object Level Authorization (OWASP API1), Broken Function Level Authorization (API5), mass assignment (API3), multi-tenant isolation gaps, and privilege escalation. Reads routes, controllers, resolvers, and data models offline and reports the missing ownership/role check at file:line with a framework-correct fix. No running app, no credentials, no tools. Trigger when reviewing endpoints/handlers, auditing a PR diff that adds or changes routes, hardening a multi-tenant SaaS, or when the user asks "is this endpoint authorized?", "can a user access another user's data?", "IDOR", "BOLA", or "broken access control".
+description: 'Offline authorization review: IDOR/BOLA, BFLA, mass assignment, multi-tenant leaks; report missing checks at file:line with fixes.'
 ---
 
 # Authorization Security Scanner

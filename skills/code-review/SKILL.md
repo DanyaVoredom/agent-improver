@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 'Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo''s documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".'
+description: 'Review changes since a fixed point on two axes: repo Standards and Spec compliance; parallel subagents, side-by-side report.'
 ---
 
 Two-axis review of the changes since a fixed point the user supplies:

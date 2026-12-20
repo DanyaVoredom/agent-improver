@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: 'Request review by a separate subagent with context and BASE/HEAD SHAs; verify work meets requirements before merge.'
 ---
 
 # Requesting Code Review

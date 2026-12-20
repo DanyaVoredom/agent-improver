@@ -1,6 +1,6 @@
 ---
 name: Java Reverse Engineering
-description: Decompile and analyze JAR, WAR, class, DEX and smali with jadx 1.5.7, javap 25, apktool 3.0.3, smali and rizin; entry points, obfuscation and bytecode verification
+description: 'Decompile and analyze JAR, WAR, class, DEX, smali with jadx, javap, apktool, smali, rizin; entry points, obfuscation, report.'
 ---
 
 # Java Reverse Engineering

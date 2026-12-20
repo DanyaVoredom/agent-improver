@@ -1,6 +1,6 @@
 ---
 name: Frida Dynamic Analysis
-description: Runtime Android and native instrumentation with Frida 17, adb, frida-mobile-mcp, fritap and reusable Java, JNI, native and TLS hook templates
+description: 'Runtime Android/native instrumentation with Frida 17, adb, frida-mobile-mcp, fritap; Java/JNI/native/TLS hook templates and evidence report.'
 ---
 
 # Frida Dynamic Analysis

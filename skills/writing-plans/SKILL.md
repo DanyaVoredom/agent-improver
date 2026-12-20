@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: 'Write a detailed implementation plan before code: file map, interfaces, TDD steps, verification and review focus.'
 ---
 
 # Writing Plans

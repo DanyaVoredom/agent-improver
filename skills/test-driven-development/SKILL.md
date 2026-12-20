@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: 'Use for any feature or bugfix before production code: write failing test, minimal fix, refactor (red-green-refactor).'
 ---
 
 # Test-Driven Development (TDD)

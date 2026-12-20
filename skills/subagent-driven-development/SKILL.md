@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+description: 'Execute implementation plans with independent tasks via fresh implementer subagents, task reviews and fix loops.'
 ---
 
 # Subagent-Driven Development

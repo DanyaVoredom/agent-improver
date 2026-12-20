@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback
+description: 'Create an isolated git worktree before feature work or plan execution; install deps, run baseline tests, clean up.'
 ---
 
 # Using Git Worktrees

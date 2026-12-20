@@ -1,6 +1,6 @@
 ---
 name: repo-security-posture
-description: Audit a GitHub repository's security posture and hardening gaps across branch protection, CODEOWNERS, GitHub Actions, publish/release integrity, collaborator access, security features, and dependency review. Use when reviewing or hardening a repo, assessing GitHub configuration, checking CI/CD or Actions security, evaluating supply-chain posture, preparing maintainer-facing security todos, or when the user says "repo security posture", "audit my repo", "harden this GitHub repo", "actions security", "protect against a compromised maintainer", or points at a GitHub URL and asks what to fix.
+description: 'Audit GitHub repo security posture and CI/CD: branch protection, CODEOWNERS, Actions, releases, access, dependency review; severity report.'
 ---
 
 # Repository Security Posture

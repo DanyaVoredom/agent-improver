@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: 'After implementation and green tests, choose merge, push/PR or keep branch; clean up owned worktrees safely.'
 ---
 
 # Finishing a Development Branch

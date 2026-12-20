@@ -1,6 +1,6 @@
 ---
 name: using-superpowers
-description: Use when coordinating a multi-skill workflow or when a superpowers skill needs OpenCode tool mappings; establishes skill invocation and subagent conventions
+description: 'Coordinate multi-skill workflows and OpenCode tool mappings; invoke the right skill before acting and announce it.'
 ---
 
 <SUBAGENT-STOP>

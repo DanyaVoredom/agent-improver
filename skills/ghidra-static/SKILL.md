@@ -1,6 +1,6 @@
 ---
 name: Ghidra Static Analysis
-description: Headless native binary analysis and decompilation with Ghidra 12.2 on aarch64, GhidraMCP 12.1.4 bridge, project reuse and automated decompile scripts
+description: 'Headless binary analysis and decompilation with Ghidra 12.2, GhidraMCP bridge and scripts; evidence-backed addresses and report.'
 ---
 
 # Ghidra Static Analysis

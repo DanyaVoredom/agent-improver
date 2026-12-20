@@ -1,6 +1,6 @@
 ---
 name: Browser Automation
-description: Drive Chromium through Playwright MCP, Chrome DevTools MCP or a raw CDP endpoint; headless setup, selectors, evidence, cleanup and safety
+description: 'Drive Chromium via Playwright/Chrome DevTools MCP or raw CDP: selectors, console, network, screenshots, headless.'
 ---
 
 # Browser Automation

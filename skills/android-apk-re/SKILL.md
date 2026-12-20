@@ -1,6 +1,6 @@
 ---
 name: Android APK RE
-description: Triage, decompile and analyze APK, AAB, XAPK and split APKs with apktool, jadx, aapt2, apksigner, smali and rizin; manifest, certificate, native libraries and runtime evidence
+description: 'Triage and decompile APK, AAB, XAPK, split APKs with apktool, jadx, aapt2, apksigner, smali, rizin; manifest, cert, native and runtime review.'
 ---
 
 # Android APK RE
