@@ -56,5 +56,4 @@ bash tests/run.sh
 
 ## Контакты
 
-- [t.me/jailbreaksai](https://t.me/jailbreaksai)
 - [t.me/DanyaVoredom](https://t.me/DanyaVoredom)
