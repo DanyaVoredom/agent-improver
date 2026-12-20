@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: 'Deep-module design vocabulary: interface, seam, adapter, depth, leverage, testability; use for module design or refactoring.'
+description: 'Module design and refactoring: interface, seam, adapter, depth, leverage, testability.'
 ---
 
 # Codebase Design

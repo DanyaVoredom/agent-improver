@@ -1,6 +1,6 @@
 ---
 name: writing-guidelines
-description: 'Review docs and prose against Writing Guidelines; report file:line findings. Triggers: review docs, writing style, tone.'
+description: 'Review docs and prose against Writing Guidelines; report file:line findings.'
 metadata:
   author: vercel
   version: "1.0.0"

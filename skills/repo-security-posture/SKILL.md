@@ -1,6 +1,6 @@
 ---
 name: repo-security-posture
-description: 'Audit GitHub repo security posture and CI/CD: branch protection, CODEOWNERS, Actions, releases, access, dependency review; severity report.'
+description: 'Audit GitHub repo security and CI/CD: branch protection, CODEOWNERS, Actions, deps.'
 ---
 
 # Repository Security Posture

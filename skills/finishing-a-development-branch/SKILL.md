@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: 'After implementation and green tests, choose merge, push/PR or keep branch; clean up owned worktrees safely.'
+description: 'After green tests: merge, push/PR or keep branch; clean up worktrees.'
 ---
 
 # Finishing a Development Branch

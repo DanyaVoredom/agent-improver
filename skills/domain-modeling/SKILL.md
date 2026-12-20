@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: 'Maintain project domain model: tighten terminology, update GLOSSARY.md and ADRs when discussing terms or decisions.'
+description: 'Maintain glossary and ADRs; tighten domain terminology when discussing terms.'
 ---
 
 # Domain Modeling

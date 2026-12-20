@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: 'Request review by a separate subagent with context and BASE/HEAD SHAs; verify work meets requirements before merge.'
+description: 'Request subagent review with context and BASE/HEAD SHAs before merge.'
 ---
 
 # Requesting Code Review

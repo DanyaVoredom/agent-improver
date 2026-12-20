@@ -1,6 +1,6 @@
 ---
 name: authz-security
-description: 'Offline authorization review: IDOR/BOLA, BFLA, mass assignment, multi-tenant leaks; report missing checks at file:line with fixes.'
+description: 'Authorization review: IDOR/BOLA, BFLA, mass assignment, tenant leaks; file:line fixes.'
 ---
 
 # Authorization Security Scanner

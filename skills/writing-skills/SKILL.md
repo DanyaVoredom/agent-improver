@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: 'Use when creating, editing or verifying skills: TDD pressure tests, minimal SKILL.md, deploy and validate.'
+description: 'Create, edit and verify skills: TDD pressure tests, minimal SKILL.md, validate.'
 ---
 
 # Writing Skills

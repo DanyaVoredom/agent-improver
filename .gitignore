@@ -7,3 +7,4 @@ opencode.json.ssd
 *.bak*
 node_modules/
 *.log
+commands/

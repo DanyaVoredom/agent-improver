@@ -1,6 +1,6 @@
 ---
 name: supply-chain-security
-description: 'Offline review of new/changed dependencies: install hooks, worms, typosquatting, confusion, exfiltration; report risks with fixes.'
+description: 'Review new dependencies offline for hooks, worms, typosquatting, exfiltration.'
 ---
 
 # Supply-Chain Security Scanner

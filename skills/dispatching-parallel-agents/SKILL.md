@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: 'Use for 2+ independent tasks without shared state or ordering: brief subagents narrowly and run in parallel.'
+description: '2+ independent tasks: narrow subagent briefs, run in parallel.'
 ---
 
 # Dispatching Parallel Agents

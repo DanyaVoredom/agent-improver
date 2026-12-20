@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: 'Use when receiving code review feedback: verify technical claims, avoid blind agreement, fix by priority with tests.'
+description: 'Handle review feedback: verify claims, prioritize fixes with tests.'
 ---
 
 # Code Review Reception

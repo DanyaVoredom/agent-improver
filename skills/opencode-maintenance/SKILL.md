@@ -1,6 +1,6 @@
 ---
 name: OpenCode Maintenance
-description: 'Validate and maintain global OpenCode V2 config, agents, skills, MCP, plugins, logs and service without breaking unrelated settings.'
+description: 'Maintain OpenCode V2 config, agents, skills, MCP, plugins, logs, service.'
 ---
 
 # OpenCode Maintenance

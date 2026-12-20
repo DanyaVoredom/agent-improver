@@ -1,6 +1,6 @@
 ---
 name: skill-security
-description: 'Audit a skill, plugin or repo for security risks with regex/AST/taint/YARA scanner and semantic review; verdict and report.'
+description: 'Audit skill, plugin or repo for security risks; scanner and semantic verdict.'
 ---
 
 # skill-security

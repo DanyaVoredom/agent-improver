@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: 'Before claiming work complete or passing, run fresh verification commands and confirm output and requirements.'
+description: 'Before claiming done: run fresh verification checks and confirm requirements.'
 ---
 
 # Verification Before Completion

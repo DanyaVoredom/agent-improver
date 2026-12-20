@@ -1,6 +1,6 @@
 ---
 name: using-git-worktrees
-description: 'Create an isolated git worktree before feature work or plan execution; install deps, run baseline tests, clean up.'
+description: 'Create isolated git worktree before feature work; install deps, baseline tests, clean up.'
 ---
 
 # Using Git Worktrees

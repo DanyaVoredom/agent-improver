@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: 'Review UI code against Web Interface Guidelines; report file:line findings. Triggers: review UI, accessibility, UX audit.'
+description: 'Review UI against Web Interface Guidelines; report file:line findings.'
 metadata:
   author: vercel
   version: "1.1.0"

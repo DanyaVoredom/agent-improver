@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: 'Compact current conversation into a handoff document in /tmp for another agent; manual invocation only.'
+description: 'Compact conversation into /tmp handoff document; manual only.'
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 'Review changes since a fixed point on two axes: repo Standards and Spec compliance; parallel subagents, side-by-side report.'
+description: 'Review changes for standards and spec compliance; parallel subagents, side-by-side report.'
 ---
 
 Two-axis review of the changes since a fixed point the user supplies:

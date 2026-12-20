@@ -1,6 +1,6 @@
 ---
 name: research
-description: 'Research a question via background agent from primary sources; save Markdown findings with citations.'
+description: 'Research via background agent from primary sources; save cited Markdown findings.'
 ---
 
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.

@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: 'Create, improve, evaluate and benchmark skills; optimize descriptions and package skills.'
+description: 'Create, evaluate and benchmark skills; optimize descriptions and package.'
 ---
 
 # Skill Creator

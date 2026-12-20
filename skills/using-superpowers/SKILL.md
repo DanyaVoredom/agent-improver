@@ -1,6 +1,6 @@
 ---
 name: using-superpowers
-description: 'Coordinate multi-skill workflows and OpenCode tool mappings; invoke the right skill before acting and announce it.'
+description: 'Coordinate multi-skill workflows and OpenCode tool mappings; announce invoked skill.'
 ---
 
 <SUBAGENT-STOP>

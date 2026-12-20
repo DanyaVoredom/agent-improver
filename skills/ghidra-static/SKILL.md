@@ -1,6 +1,6 @@
 ---
 name: Ghidra Static Analysis
-description: 'Headless binary analysis and decompilation with Ghidra 12.2, GhidraMCP bridge and scripts; evidence-backed addresses and report.'
+description: 'Ghidra 12.2 headless analysis, decompilation, GhidraMCP scripts; evidence-backed report.'
 ---
 
 # Ghidra Static Analysis

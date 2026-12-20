@@ -1,6 +1,6 @@
 ---
 name: Browser Automation
-description: 'Drive Chromium via Playwright/Chrome DevTools MCP or raw CDP: selectors, console, network, screenshots, headless.'
+description: 'Chromium via Playwright/CDP: selectors, console, network, screenshots, headless.'
 ---
 
 # Browser Automation

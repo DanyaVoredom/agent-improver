@@ -1,6 +1,6 @@
 ---
 name: brainstorming
-description: 'Use before any creative or behavior-changing work or planning: clarify requirements, compare approaches, write design doc before code.'
+description: 'Before creative or behavior-changing work: clarify, compare approaches, design doc.'
 ---
 
 # Brainstorming

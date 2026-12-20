@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: 'Write a detailed implementation plan before code: file map, interfaces, TDD steps, verification and review focus.'
+description: 'Write implementation plan before code: file map, interfaces, TDD steps, review.'
 ---
 
 # Writing Plans

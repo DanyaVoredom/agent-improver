@@ -1,6 +1,6 @@
 ---
 name: executing-plans
-description: 'Execute an implementation plan inline in this session: worktree, TDD, task scripts, progress journal, final review.'
+description: 'Execute plan inline: worktree, TDD, task scripts, progress journal, final review.'
 ---
 
 # Executing Plans

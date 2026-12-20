@@ -1,6 +1,6 @@
 ---
 name: diagnosing-superpowers
-description: 'Diagnose a failed superpowers session from transcripts; evidence report and optional GitHub issue for maintainers.'
+description: 'Diagnose failed superpowers sessions from transcripts; evidence report, optional issue.'
 ---
 
 # Diagnosing Superpowers

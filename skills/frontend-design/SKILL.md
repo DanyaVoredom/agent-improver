@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: 'Distinctive visual design for new or reshaped UI: aesthetic direction, typography, tokens, accessibility; avoid templated defaults.'
+description: 'Distinctive UI design: aesthetic direction, typography, tokens, accessibility.'
 license: Complete terms in LICENSE.txt
 ---
 

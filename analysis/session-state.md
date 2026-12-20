@@ -68,3 +68,10 @@
 - Обновлены `skills/opencode-maintenance/SKILL.md`, `analysis/skills-sources.md`, `analysis/startup-traffic.md`.
 - Проверено: `opencode mcp list` — context7, deepwiki, memory, serena connected; версии context7 4.9.14, memory 2.2.3, serena 2.1.0; `config-check.sh` — all checks passed; `opencode --version` v2.6.3 (последний релиз); автообновление скиллов запускается из wrapper и доходит до конца лога.
 - Изменения конфигурации, скриптов и документации закоммичены и отправлены в github main; ранее изменённый `cli.json` включён отдельным коммитом. Остальные кандидаты автообновления: глобальные npm/uv-инструменты, Node.js, apt/Termux-пакеты, внешние плагины OpenCode (сейчас только локальные), локальные скиллы/агенты и бинарники frida/ghidra обновляются вручную.
+
+# 2026-12-20: команды OpenCode и сокращение скиллов
+
+- Описания 36 скиллов сокращены: 4808 -> 3347 символов, смысл и триггеры сохранены.
+- В /root/.config/opencode/commands синхронизированы 7 глобальных команд из contract.md репозитория cdn: check, fix, improve, optimize, push, suggest, yolo. Каталог commands/ добавлен в .gitignore как генерируемый из cdn.
+- Глобальный AGENTS.md синхронизирован из cdn: удалены memory MCP и глубина субагентов, уточнена MCP-политика, добавлены правила сжатия AGENTS.md, вывода shell, батчинга вызовов, выбора Python/Node.js для скриптов и стабильности prompt cache.
+- Проверено: make check, make lint, make test (48 тестов), make status; цель и команды синхронизированы. Изменения cdn и конфига закоммичены и отправлены в origin/github main.

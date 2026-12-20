@@ -1,6 +1,6 @@
 ---
 name: mcp-builder
-description: 'Build MCP servers in Python FastMCP or TypeScript SDK: tools, schemas, pagination, errors, tests and evals.'
+description: 'Build MCP servers with Python FastMCP or TypeScript SDK; tools, schemas, tests.'
 license: Complete terms in LICENSE.txt
 ---
 
