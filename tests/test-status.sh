@@ -15,10 +15,8 @@ cp "$fixture/AGENTS.generated.md" "$target"
 
 config_dir="$fixture/config"
 mkdir -p "$config_dir"
-memory_file="$fixture/memory.json"
-printf '{"entities":[],"relations":[]}\n' > "$memory_file"
 
-if status_output="$(OPENCODE_CONFIG_DIR="$config_dir" OPENCODE_MEMORY_FILE="$memory_file" bash "$ROOT/scripts/status.sh" "$target" 2>&1)"; then
+if status_output="$(OPENCODE_CONFIG_DIR="$config_dir" bash "$ROOT/scripts/status.sh" "$target" 2>&1)"; then
   pass
 else
   fail "status should pass for matching target"
@@ -29,7 +27,7 @@ case "$status_output" in
 esac
 
 printf 'changed\n' >> "$target"
-if status_output="$(OPENCODE_CONFIG_DIR="$config_dir" OPENCODE_MEMORY_FILE="$memory_file" bash "$ROOT/scripts/status.sh" "$target" 2>&1)"; then
+if status_output="$(OPENCODE_CONFIG_DIR="$config_dir" bash "$ROOT/scripts/status.sh" "$target" 2>&1)"; then
   fail "status should fail for outdated target"
 else
   pass

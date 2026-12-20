@@ -14,8 +14,8 @@ Usage: status.sh [TARGET...]
        AGENTS_TARGETS=path1:path2 status.sh
 
 Checks the generated contract, optional sync targets, git repositories,
-pre-commit hook, MCP servers and the memory graph. Missing targets are
-reported but do not fail the check.
+pre-commit hook and MCP servers. Missing targets are reported but do not
+fail the check.
 EOF
 }
 
@@ -159,30 +159,6 @@ if command -v jq >/dev/null 2>&1 && [ -f "$CONFIG_FILE" ]; then
   fi
 else
   echo "config not available: $CONFIG_FILE"
-fi
-
-section "Memory"
-
-memory_file="${OPENCODE_MEMORY_FILE:-}"
-if [ -z "$memory_file" ] && command -v jq >/dev/null 2>&1 && [ -f "$CONFIG_FILE" ]; then
-  memory_file="$(jq -r '.mcp.servers.memory.environment.MEMORY_FILE_PATH // empty' "$CONFIG_FILE" 2>/dev/null || true)"
-fi
-if [ -z "$memory_file" ]; then
-  memory_file="/root/.local/share/opencode/memory/memory.json"
-fi
-
-if [ -f "$memory_file" ] && command -v jq >/dev/null 2>&1; then
-  if jq -e '.entities' "$memory_file" >/dev/null 2>&1; then
-    entities="$(jq '.entities | length' "$memory_file")"
-    relations="$(jq '.relations | length' "$memory_file")"
-  else
-    entities="$(jq -s 'map(select(.type == "entity")) | length' "$memory_file")"
-    relations="$(jq -s 'map(select(.type == "relation")) | length' "$memory_file")"
-  fi
-  echo "file: $memory_file"
-  echo "entities: $entities, relations: $relations"
-else
-  echo "file: missing ($memory_file)"
 fi
 
 printf '\n'
