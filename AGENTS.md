@@ -46,3 +46,10 @@
 ## Session state 2026-12-17: GitHub migration
 
 - Local remote `origin` is GitHub only; AGENTS remote line updated locally (pre-existing dirty AGENTS changes left uncommitted).
+
+## Session state 2026-12-20
+
+- Сделано: удалены устаревшие правила MCP и глубины субагентов, сжаты contract.md и capabilities.md, уточнена MCP-политика, добавлено правило сжатия проектного AGENTS.md, удалён лишний контакт из README, артефакт и цель синхронизированы.
+- Проверено: make check, make lint, make test (37 тестов), make status; изменения отправлены в origin/main.
+- Осталось: нет.
+- Следующий шаг: нет.
