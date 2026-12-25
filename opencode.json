@@ -137,7 +137,6 @@
     "/root/.config/opencode/plugins/folder-title"
   ],
   "share": "disabled",
-  "shell": "bash",
   "snapshots": false,
   "tool_output": {
     "max_lines": 500,

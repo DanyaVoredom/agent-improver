@@ -82,3 +82,8 @@
 - Блок `lsp` удалён из конфига целиком по решению пользователя. Перед удалением проверены ручным LSP handshake `clangd`, `vscode-markdown-language-server` и `ruff server`; OpenCode v2.6.7 LSP не запускает и диагностику не возвращает (миграционная документация V2, в дереве тега v2.6.7 нет core LSP runtime, PR #71661 открыт).
 - Проверено: `jq -e opencode.json`, `opencode reload`, `opencode debug config` без ключа `lsp` и с `formatter: false`.
 - Изменения `opencode.json` и этой заметки закоммичены и отправлены в github main; несвязанный `skills/domain-modeling/SKILL.md` не затронут.
+
+# 2026-12-25: удаление shell override
+
+- Из `opencode.json` удалён ключ `"shell": "bash"`; используется shell по умолчанию.
+- Проверено: `jq -e opencode.json` (`shell` отсутствует, `formatter: false`, `lsp` отсутствует), `opencode reload`, `opencode debug config`. Изменения закоммичены и отправлены в github main.
