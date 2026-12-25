@@ -75,3 +75,10 @@
 - В /root/.config/opencode/commands синхронизированы 7 глобальных команд из contract.md репозитория cdn: check, fix, improve, optimize, push, suggest, yolo. Каталог commands/ добавлен в .gitignore как генерируемый из cdn.
 - Глобальный AGENTS.md синхронизирован из cdn: удалены memory MCP и глубина субагентов, уточнена MCP-политика, добавлены правила сжатия AGENTS.md, вывода shell, батчинга вызовов, выбора Python/Node.js для скриптов и стабильности prompt cache.
 - Проверено: make check, make lint, make test (48 тестов), make status; цель и команды синхронизированы. Изменения cdn и конфига закоммичены и отправлены в origin/github main.
+
+# 2026-12-25: форматтеры и LSP
+
+- `opencode.json`: `formatter` заменён на `false`, форматирование после `write`/`edit`/`patch` отключено полностью.
+- Блок `lsp` удалён из конфига целиком по решению пользователя. Перед удалением проверены ручным LSP handshake `clangd`, `vscode-markdown-language-server` и `ruff server`; OpenCode v2.6.7 LSP не запускает и диагностику не возвращает (миграционная документация V2, в дереве тега v2.6.7 нет core LSP runtime, PR #71661 открыт).
+- Проверено: `jq -e opencode.json`, `opencode reload`, `opencode debug config` без ключа `lsp` и с `formatter: false`.
+- Изменения `opencode.json` и этой заметки закоммичены и отправлены в github main; несвязанный `skills/domain-modeling/SKILL.md` не затронут.
