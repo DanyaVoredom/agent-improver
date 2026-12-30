@@ -100,3 +100,10 @@
 - Репозиторий opencode-config объединён с agent-improver через git subtree в каталог opencode-config.
 - Живой путь /root/.config/opencode заменён симлинком на /root/projects/agent-improver/opencode-config.
 - Старый каталог /root/.config/opencode.premerge и вложенный .git удалены после проверки.
+
+# 2026-12-30: удаление локальных скиллов
+
+- Удалены локальные скиллы android-apk-re, browser-automation, frida-dynamic, ghidra-static, java-re.
+- Остался только скилл opencode-maintenance.
+- Из агентов apk-analyst и frida-operator убраны ссылки на удалённые скиллы.
+- Проверено: config-check.sh.
