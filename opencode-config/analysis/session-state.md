@@ -107,3 +107,9 @@
 - Остался только скилл opencode-maintenance.
 - Из агентов apk-analyst и frida-operator убраны ссылки на удалённые скиллы.
 - Проверено: config-check.sh.
+
+# 2026-12-30: удаление тяжёлых и кастомных агентов
+
+- Удалены primary-агенты olliE, olliEv2, spark (промпты-персоны и jailbreak-конструкции, около 2.4 тыс. строк).
+- Удалены кастомные субагенты apk-analyst, frida-operator, reverser, reviewer.
+- Остались primary-агенты cheatmaker и vulnhunter; из vulnhunter убрана ссылка на удалённых субагентов.
