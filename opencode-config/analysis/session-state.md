@@ -134,3 +134,17 @@
 - В opencode.json отключён встроенный агент plan через agents.plan.disabled.
 - Сокращены описания cheatmaker, vulnhunter и olliE.
 - Уплотнены промпты cheatmaker и vulnhunter, убраны personal-фразы и обязательные приветствия первого ответа.
+
+# 2026-12-30: сжатие контракта и чистка конфига
+
+- contract.md и capabilities.md сжаты: AGENTS.generated.md и глобальный AGENTS.md 12163 байт (было 17090), VERSION 1.2.0, CHANGELOG обновлён, цель синхронизирована. Sync создал свежий AGENTS.md.bak.TAYVIwDI; старые пять AGENTS.md.bak.* и cli.json.bak-20261201-162242 удалены.
+- Удалены opencode-config/scripts/opencode, models-network.py и __pycache__; процесс models-network.py остановлен. /root/.local/bin/opencode теперь указывает на /root/.opencode/bin/opencode. Из service.json удалён env.OPENCODE_MODELS_URL, mode 0600 сохранён, остальные ключи не изменены. Текущий сервис OpenCode сохраняет старую переменную до перезапуска; сервис не перезапускался, чтобы не прервать сессию.
+- Удалены старые analysis-заметки agent-improvement-audit.md, opencode-plugins-overview.md, skills-sources.md, startup-traffic.md.
+- Скилл opencode-maintenance обновлён: OpenCode 2.7.0, 2026-12-30, все настроенные MCP отключены, memory не настроен, раздел Model catalog gateway удалён, путь config-check.sh абсолютный, установлен только этот скилл.
+- Проверено: make build, make check, make lint, make test; sync --check и cmp; config-check.sh (all checks passed); opencode --version v2.7.0 с env -u OPENCODE_MODELS_URL.
+
+# 2026-12-30: проектный скилл opencode-maintenance
+
+- Скилл перенесён из opencode-config/skills/opencode-maintenance в .opencode/skills/opencode-maintenance; пустой opencode-config/skills удалён. Скилл доступен только в проекте agent-improver; глобальных скиллов нет.
+- Обновлены SKILL.md и scripts/config-check.sh: проектный путь вместо глобального, config-check проверяет .opencode/skills. Скилл загружается по ID из проектного каталога.
+- Проверено: config-check.sh (all checks passed), opencode reload, загрузка скилла по ID.

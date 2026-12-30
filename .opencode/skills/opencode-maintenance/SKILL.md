@@ -1,20 +1,21 @@
 ---
 name: OpenCode Maintenance
-description: 'Maintain OpenCode V2 config, agents, skills, MCP, plugins, logs, service.'
+description: 'Maintain OpenCode config, agents, skills, MCP, plugins, logs, service.'
 ---
 
 # OpenCode Maintenance
 
-Use for changes to the global OpenCode setup, MCP connectivity, skills, agents, plugins, model gateway or service troubleshooting.
+Use for changes to the global OpenCode setup, MCP connectivity, skills, agents, plugins or service troubleshooting.
 
 ## Paths
 
-Verified on 2026-12-15 with OpenCode 2.5.1:
+Verified on 2026-12-30 with OpenCode 2.7.0:
 
+- Binary: /root/.local/bin/opencode -> /root/.opencode/bin/opencode.
 - Config: /root/.config/opencode/opencode.json, the authoritative file.
 - CLI config: /root/.config/opencode/cli.json.
 - Agents: /root/.config/opencode/agents/*.md.
-- Skills: /root/.config/opencode/skills/*/SKILL.md, with scripts or references beside them.
+- Project skills: /root/projects/agent-improver/.opencode/skills/*/SKILL.md, with scripts or references beside them. This skill lives here; no global skills are installed.
 - Plugins: /root/.config/opencode/plugins/.
 - Service config: /root/.config/opencode/service.json, gitignored, holds service env and password.
 - Secrets: /root/.config/opencode/*.key, mode 0600, gitignored.
@@ -29,7 +30,7 @@ Confirm the current paths with:
 
 ## Read-only checks
 
-    scripts/config-check.sh
+    bash /root/projects/agent-improver/.opencode/skills/opencode-maintenance/scripts/config-check.sh
 
 Manual form:
 
@@ -81,18 +82,18 @@ Example, Context7: context7.key holds the API key, the context7 MCP environment 
 
 Current defaults:
 
-- On: context7 (local, protocol 2026-07-28, pool true, API key from file), deepwiki (legacy remote), memory (legacy local, MEMORY_FILE_PATH), serena (local, protocol 2026-07-28).
-- Off: chrome-devtools, cloudflare, frida, ghidra, opencode_console, playwright.
-- npm-based MCPs use `/root/.local/bin/npx -y <package>@latest`; serena uses `uvx --refresh --from serena-agent@latest`. Versions refresh when the MCP process starts. Local frida/ghidra binaries stay manual.
+- All configured servers are disabled: chrome-devtools, context7, deepwiki, frida, ghidra, github, opencode_console, playwright, serena. The memory server is not configured.
+- Enable a server on demand; after enabling, verify its tools appear, then return it to the previous disabled state after the task.
+- npm-based MCPs use `/root/.local/bin/npx -y <package>@latest`; serena uses `/root/.local/bin/uvx --refresh --from serena-agent@latest`; github uses `/usr/local/bin/github-mcp-server`; frida and ghidra use fixed local binaries.
+- Some local servers set cwd /root, protocol, pool, and startup/catalog timeouts.
 - `update=auto` enables OpenCode application updates; restart the service to activate an installed update.
-- Local servers set cwd /root where needed and have startup and catalog timeouts.
-- After enabling a server, verify its tools appear. After the task, return it to the previous disabled state.
 
 ## Skills
 
 Format and discovery:
 
-- Global source: /root/.config/opencode/skills.
+- Global source: /root/.config/opencode/skills (empty; no global skills are installed).
+- Project source: /root/projects/agent-improver/.opencode/skills (this skill).
 - A skill is a directory with SKILL.md, or a root-level *.md file.
 - The directory name is the skill ID. Use lowercase kebab-case and keep the frontmatter name as a display label.
 - Frontmatter description is required for the skill to be advertised to the model.
@@ -101,7 +102,7 @@ Format and discovery:
 - Project skills live in .opencode/skills below the working directory and override global skills with the same ID.
 - Permissions use the skill action with the skill ID as resource.
 
-Only local skills authored and maintained in this repository are installed. External skills and their automatic updates were removed.
+Only opencode-maintenance is installed, as a project skill in this repository. External skills and their automatic updates were removed.
 
 Validation rules for edits:
 
@@ -118,13 +119,6 @@ Validation rules for edits:
 - permissions is an ordered list with action, resource and effect.
 - Read-only agents deny edit and shell broadly, then allow narrow resources.
 - The parent agent must verify and merge subagent output.
-
-## Model catalog gateway
-
-- scripts/opencode starts the local gateway and the agent. The service env in service.json sets OPENCODE_MODELS_URL to http://127.0.0.1:49375.
-- scripts/models-network.py proxies the catalog request upstream without network-type restrictions; on upstream network failure it returns 502 and OpenCode falls back to cached or built-in data.
-- update=auto controls application update checks separately from the catalog.
-- If the gateway is not running, the catalog falls back. Do not remove OPENCODE_MODELS_URL without checking the launcher.
 
 ## Git
 
@@ -148,4 +142,4 @@ Remote: github. .gitignore excludes service.json, AGENTS.md, key files and backu
 
 ## Helper script
 
-- scripts/config-check.sh: validates JSON, prints versions and paths, lists MCP and agent state, checks skill directories and frontmatter, and greps recent log errors. Read-only.
+- /root/projects/agent-improver/.opencode/skills/opencode-maintenance/scripts/config-check.sh: validates JSON, prints versions and paths, lists MCP and agent state, checks skill directories and frontmatter, and greps recent log errors. Read-only.

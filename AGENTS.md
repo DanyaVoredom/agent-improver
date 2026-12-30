@@ -2,7 +2,7 @@
 
 Проектная память. Глобальные правила: ~/.config/opencode/AGENTS.md. Здесь только факты проекта и протокол памяти; история и прошлые session state в analysis/project-history.md.
 
-Репозиторий хранит контракт агента, инструменты сборки и конфигурацию OpenCode. Деплоя нет. Remote: https://github.com/DanyaVoredom/agent-improver, ветка main. Версия контракта: 1.1.0 (VERSION).
+Репозиторий хранит контракт агента, инструменты сборки и конфигурацию OpenCode. Деплоя нет. Remote: https://github.com/DanyaVoredom/agent-improver, ветка main. Версия контракта: 1.2.0 (VERSION).
 
 ## Файлы
 
@@ -12,7 +12,8 @@
 - AGENTS.md: эта проектная память; в глобальный файл не синхронизируется.
 - VERSION и CHANGELOG.md: версия и история контракта.
 - Makefile, docs/, templates/, tests/: сборка, документация, шаблон и тесты.
-- opencode-config/: конфигурация OpenCode, скилл opencode-maintenance, кастомные агенты cheatmaker, olliE, vulnhunter, плагины и analysis; plan отключён; /root/.config/opencode это симлинк на этот каталог.
+- opencode-config/: конфигурация OpenCode, кастомные агенты cheatmaker, olliE, vulnhunter, плагины и analysis; plan отключён; /root/.config/opencode это симлинк на этот каталог.
+- .opencode/skills/opencode-maintenance/: проектный скилл обслуживания OpenCode; доступен только в этом проекте.
 - analysis/project-history.md: история изменений и прошлые session state.
 
 ## Команды
@@ -36,6 +37,7 @@
 
 ## Состояние
 
-- Сделано: контракт и конфиг почищены, opencode-config объединён симлинком, внешние и лишние скиллы и агенты удалены, olliE сжат, plan отключён.
-- Проверено: make check, make lint, make test, config-check.sh.
-- Открыто: правило анти ИИ-слоп сайты.
+- Сделано: контракт и конфиг почищены, версия 1.2.0; contract.md и capabilities.md сжаты до 12.2 КБ; opencode-config объединён симлинком; внешние и лишние скиллы и агенты удалены, olliE сжат, plan отключён; шлюз каталога моделей удалён, /root/.local/bin/opencode ведёт на /root/.opencode/bin/opencode, OPENCODE_MODELS_URL убран из service.json; скилл opencode-maintenance перенесён в проектный .opencode/skills и обновлён под OpenCode 2.7.0 и отключённые MCP; старые заметки и бэкапы удалены.
+- Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
+- Особенность: текущий сервис OpenCode сохраняет старый OPENCODE_MODELS_URL до перезапуска; прокси остановлен, сервис не перезапускался, чтобы не прервать сессию.
+- Открыто: правило анти ИИ-слоп сайты, нужен текст от пользователя.

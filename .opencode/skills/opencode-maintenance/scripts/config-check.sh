@@ -2,7 +2,7 @@
 set -uo pipefail
 
 CONFIG=/root/.config/opencode/opencode.json
-SKILLS=/root/.config/opencode/skills
+SKILLS=/root/projects/agent-improver/.opencode/skills
 AGENTS=/root/.config/opencode/agents
 LOG=/root/.local/share/opencode/log/opencode.log
 FAIL=0

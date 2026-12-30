@@ -20,6 +20,8 @@
 - 2026-12-30: удалены 30 внешних скиллов и автообновление; удалены локальные скиллы кроме opencode-maintenance.
 - 2026-12-30: репозиторий opencode-config объединён в agent-improver через git subtree в каталог opencode-config, /root/.config/opencode заменён симлинком.
 - 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliEv2 удалён, olliE сжат до краткого описания характера и стиля без формата мыслей, упоминаний zero, фиксированного начала ответа и внешних ссылок; отключён plan, сокращены описания и уплотнены cheatmaker и vulnhunter.
+- 2026-12-30: contract.md и capabilities.md сжаты до 12.2 КБ, версия 1.2.0; удалён шлюз каталога моделей и OPENCODE_MODELS_URL из service.json, symlink ведёт на бинарник; обновлён скилл opencode-maintenance под OpenCode 2.7.0; удалены старые analysis-заметки и бэкапы.
+- 2026-12-30: скилл opencode-maintenance перенесён из opencode-config/skills в проектный .opencode/skills, пути скилла и config-check.sh обновлены; глобальный каталог скиллов удалён.
 
 ## Session state 2026-12-30
 
@@ -38,3 +40,10 @@
 - Проверено: make build, make check, make lint, make test (50 тестов), make status; артефакт, цель и команды синхронизированы; репозиторий переименован в agent-improver, изменения отправлены в origin/main.
 - Осталось: нет.
 - Следующий шаг: нет.
+
+## Session state 2026-12-30: сжатие и чистка
+
+- Сделано: contract.md и capabilities.md сжаты до 12163 байт в AGENTS.generated.md, VERSION 1.2.0 и CHANGELOG обновлены, глобальный AGENTS.md синхронизирован; удалены opencode-config/scripts/opencode, models-network.py и __pycache__, /root/.local/bin/opencode переключён на /root/.opencode/bin/opencode, процесс models-network.py остановлен, OPENCODE_MODELS_URL удалён из service.json с сохранением mode 0600; скилл opencode-maintenance перенесён в проектный .opencode/skills и обновлён под OpenCode 2.7.0, все 9 MCP отключены, раздел шлюза удалён; удалены старые analysis-заметки, пять старых AGENTS.md.bak.* и cli.json.bak-20261201-162242.
+- Проверено: make build, make check, make lint, make test; sync --check и cmp для /root/.config/opencode/AGENTS.md; config-check.sh (all checks passed); opencode --version v2.7.0 без OPENCODE_MODELS_URL.
+- Осталось: правило анти ИИ-слоп сайты, нужен текст от пользователя.
+- Следующий шаг: получить и согласовать правило, затем внести его в контракт.
