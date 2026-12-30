@@ -113,3 +113,8 @@
 - Удалены primary-агенты olliE, olliEv2, spark (промпты-персоны и jailbreak-конструкции, около 2.4 тыс. строк).
 - Удалены кастомные субагенты apk-analyst, frida-operator, reverser, reviewer.
 - Остались primary-агенты cheatmaker и vulnhunter; из vulnhunter убрана ссылка на удалённых субагентов.
+
+# 2026-12-30: восстановление olliE и olliEv2
+
+- Удаление olliE и olliEv2 отменено, файлы восстановлены из git.
+- spark и кастомные субагенты остаются удалёнными.
