@@ -11,6 +11,7 @@
 - VERSION: версия контракта.
 - CHANGELOG.md: история изменений.
 - Makefile: build, check, test, lint, status, sync, rollback.
+- opencode-config/: объединённая конфигурация OpenCode, локальные скиллы, агенты, плагины и анализ; /root/.config/opencode это симлинк на этот каталог.
 
 ## Скрипты
 

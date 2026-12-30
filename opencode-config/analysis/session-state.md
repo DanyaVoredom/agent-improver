@@ -94,3 +94,9 @@
 - Остались 6 локальных скиллов: android-apk-re, browser-automation, frida-dynamic, ghidra-static, java-re, opencode-maintenance.
 - Обновлены `skills/opencode-maintenance/SKILL.md` и `analysis/skills-sources.md`.
 - Проверено: `config-check.sh` вернул `all checks passed`.
+
+# 2026-12-30: объединение репозиториев
+
+- Репозиторий opencode-config объединён с agent-improver через git subtree в каталог opencode-config.
+- Живой путь /root/.config/opencode заменён симлинком на /root/projects/agent-improver/opencode-config.
+- Старый каталог /root/.config/opencode.premerge и вложенный .git удалены после проверки.
