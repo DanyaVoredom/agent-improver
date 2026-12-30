@@ -52,7 +52,7 @@
 - 2026-12-30: удалена генерация и синхронизация commands/, шаблоны команд переведены на текстовый формат // в contract.md, каталог /root/.config/opencode/commands удалён.
 - 2026-12-30: удалены 30 внешних скиллов и автообновление; удалены локальные скиллы кроме opencode-maintenance.
 - 2026-12-30: репозиторий opencode-config объединён в agent-improver через git subtree в каталог opencode-config, /root/.config/opencode заменён симлинком.
-- 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliE и olliEv2 восстановлены; остались cheatmaker, vulnhunter, olliE, olliEv2.
+- 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliE и olliEv2 восстановлены и сжаты до краткого описания характера и стиля без обязательного формата мыслей.
 
 ## Session state 2026-12-30
 
