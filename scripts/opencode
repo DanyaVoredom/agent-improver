@@ -25,19 +25,4 @@ if [[ -z ${OPENCODE_MODELS_URL:-} ]]; then
     fi
 fi
 
-state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/opencode"
-mkdir -p "$state_dir"
-stamp_file="$state_dir/skills-update.stamp"
-now=$(date +%s)
-last=$(cat "$stamp_file" 2>/dev/null || echo 0)
-case "$last" in
-    ''|*[!0-9]*) last=0 ;;
-esac
-if (( now - last >= 86400 )); then
-    printf '%s\n' "$now" > "$stamp_file"
-    script_dir=$(dirname "$(realpath -- "$0")")
-    /usr/bin/setsid -f /usr/bin/python3 -u "$script_dir/update-skills.py" \
-        </dev/null >>"$state_dir/skills-update.log" 2>&1
-fi
-
 exec "$HOME/.opencode/bin/opencode" "$@"

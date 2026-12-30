@@ -87,3 +87,10 @@
 
 - Из `opencode.json` удалён ключ `"shell": "bash"`; используется shell по умолчанию.
 - Проверено: `jq -e opencode.json` (`shell` отсутствует, `formatter: false`, `lsp` отсутствует), `opencode reload`, `opencode debug config`. Изменения закоммичены и отправлены в github main.
+
+# 2026-12-30: удаление внешних скиллов
+
+- Удалены 30 внешних скиллов и файлы автообновления `scripts/update-skills.py`, `scripts/skills-sources.json`, соответствующий блок в `scripts/opencode`, состояние в `~/.local/state/opencode`.
+- Остались 6 локальных скиллов: android-apk-re, browser-automation, frida-dynamic, ghidra-static, java-re, opencode-maintenance.
+- Обновлены `skills/opencode-maintenance/SKILL.md` и `analysis/skills-sources.md`.
+- Проверено: `config-check.sh` вернул `all checks passed`.

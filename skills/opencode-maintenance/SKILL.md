@@ -101,14 +101,7 @@ Format and discovery:
 - Project skills live in .opencode/skills below the working directory and override global skills with the same ID.
 - Permissions use the skill action with the skill ID as resource.
 
-External skills from skills.sh:
-
-- The skills CLI (npx skills, verified 1.11.0) detects OpenCode but may install into /root/.agents/skills. OpenCode also watches that path, but this config keeps global skills in /root/.config/opencode/skills so they are tracked and loaded from one place. Move new directories there after install and remove the empty /root/.agents tree.
-- List without installing: npx -y skills add <owner/repo> -l
-- Install selected skills: npx -y skills add <owner/repo> -g --copy -y --no-lockfile --no-telemetry --no-config --skill <name>
-- The skills.sh API requires a Vercel OIDC token. The public leaderboard pages include embedded rankings and are readable without auth.
-- Imported skills may reference upstream skills that are not installed. Check cross-references and patch missing skill links or tool assumptions for this host.
-- Auto-update: `scripts/update-skills.py` runs daily in the background from `scripts/opencode`. Manifest: `scripts/skills-sources.json`; state: `~/.local/state/opencode/skills-upstream.json`; log: `~/.local/state/opencode/skills-update.log`. It uses `git merge-file` against the previous upstream commit so local edits survive; conflicts keep the local file and are logged.
+Only local skills authored and maintained in this repository are installed. External skills and their automatic updates were removed.
 
 Validation rules for edits:
 
