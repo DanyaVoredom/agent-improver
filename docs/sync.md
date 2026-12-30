@@ -1,6 +1,6 @@
 # Синхронизация AGENTS.md
 
-Источник правил: contract.md и capabilities.md. Артефакт: AGENTS.generated.md. Целевые файлы называются AGENTS.md и задаются явно. Шаблоны команд OpenCode извлекаются из contract.md.
+Источник правил: contract.md и capabilities.md. Артефакт: AGENTS.generated.md. Целевые файлы называются AGENTS.md и задаются явно.
 
 ## Цикл изменений
 
@@ -9,7 +9,7 @@
 3. Проверь соответствие: make check.
 4. Посмотри состояние целей: make status TARGETS="/root/.config/opencode/AGENTS.md".
 5. Проверь будущие изменения: make sync TARGETS="/root/.config/opencode/AGENTS.md" DRY_RUN=1.
-6. Обнови цели и команды: make sync TARGETS="/root/.config/opencode/AGENTS.md".
+6. Обнови цели: make sync TARGETS="/root/.config/opencode/AGENTS.md".
 7. Повтори make check и make status.
 
 ## Цели
@@ -27,9 +27,9 @@
 - --check сравнивает цель и команды с ожидаемым содержимым и ничего не пишет.
 - --dry-run показывает, что будет создано или обновлено, и ничего не пишет.
 
-## Команды OpenCode
+## Текстовые команды
 
-Шаблоны команд хранятся в contract.md между маркерами `<!-- commands:start -->` и `<!-- commands:end -->`; краткое описание задаётся комментарием `<!-- description: ... -->` и попадает в frontmatter команды. Шаблоны команд входят в AGENTS.generated.md и глобальный AGENTS.md как текст, без служебных комментариев. sync извлекает шаблоны через scripts/render-commands.sh в `<каталог цели>/commands/<name>.md`; для цели /root/.config/opencode/AGENTS.md это /root/.config/opencode/commands. status показывает состояние команд рядом с целью.
+Шаблоны команд хранятся в contract.md как обычный текст и входят в AGENTS.generated.md и глобальный AGENTS.md. Отдельные файлы команд OpenCode не создаются.
 
 ## Резервные копии
 
@@ -38,7 +38,3 @@
 ## Конфигурация OpenCode
 
 Глобальный AGENTS.md в /root/.config/opencode не отслеживается git-репой конфига и добавлен в её .gitignore. Источник правил остаётся в репозитории agent-improver.
-
-## MCP
-
-Проверяй весь список MCP через `opencode mcp list`. Не включай и не отключай серверы самостоятельно: если для задачи нужен отключённый сервер или мешает включённый, попроси пользователя включить или отключить конкретный MCP. Проектные факты остаются в AGENTS.md проекта и analysis/.

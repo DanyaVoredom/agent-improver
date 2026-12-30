@@ -7,7 +7,7 @@
 ## Файлы
 
 - contract.md: правила, принципы, форматы, приоритеты, шаблоны команд.
-- capabilities.md: стиль, Git, контекст и MCP.
+- capabilities.md: стиль, Git, контекст и экономия токенов.
 - AGENTS.generated.md: собранный артефакт contract.md + capabilities.md; в git, вручную не редактировать.
 - AGENTS.md: эта проектная память; в глобальный файл не синхронизируется.
 - VERSION и CHANGELOG.md: версия и история контракта.
@@ -20,13 +20,12 @@
 - make test: запустить тесты.
 - make lint: проверить контракт и скрипты.
 - make status TARGETS="...": показать состояние.
-- make sync TARGETS="...": обновить цели и commands/; DRY_RUN=1 для предпросмотра.
-- scripts/render-commands.sh OUT: извлечь шаблоны команд из contract.md.
+- make sync TARGETS="...": обновить цели; DRY_RUN=1 для предпросмотра.
 - scripts/sync-agents.sh --check TARGETS: проверить актуальность без записи.
 - make rollback TARGETS="...": восстановить резервную копию.
 - scripts/new-project-memory.sh DIR: создать AGENTS.md проекта.
 
-Цели sync обязательны. Они передаются аргументами или через AGENTS_TARGETS; без них sync не запускается. Скрипт поддерживает режимы --check (проверка без записи) и --dry-run. Синхронизация атомарная, сохраняет режим и симлинки, хранит до пяти bak, обновляет commands/ рядом с целью AGENTS.md и проверяет cmp. В /root/.config/opencode AGENTS.md добавлен в .gitignore и удалён из индекса; источник правил остаётся здесь. Локальный pre-commit hook `.git/hooks/pre-commit` запускает `make lint`.
+Цели sync обязательны. Они передаются аргументами или через AGENTS_TARGETS; без них sync не запускается. Скрипт поддерживает режимы --check (проверка без записи) и --dry-run. Синхронизация атомарная, сохраняет режим и симлинки, хранит до пяти bak и проверяет cmp. В /root/.config/opencode AGENTS.md добавлен в .gitignore и удалён из индекса; источник правил остаётся здесь. Локальный pre-commit hook `.git/hooks/pre-commit` запускает `make lint`.
 
 ## Память
 
@@ -48,6 +47,15 @@
 - 2026-12-20: добавлена глобальная команда /close для подготовки сессии к закрытию.
 - 2026-12-20: добавлены краткие описания команд для OpenCode TUI.
 - 2026-12-20: шаблоны команд возвращены в текст AGENTS.md при сохранении генерации commands/.
+- 2026-12-30: удалено правило MCP из capabilities.md и документации, артефакт и цель синхронизированы.
+- 2026-12-30: удалена генерация и синхронизация commands/, шаблоны команд переведены на текстовый формат // в contract.md, каталог /root/.config/opencode/commands удалён.
+
+## Session state 2026-12-30
+
+- Сделано: удалён раздел MCP из capabilities.md, docs/sync.md, обновлены описания в README.md и AGENTS.md; удалены render-commands.sh, синхронизация commands/ и сам каталог commands; шаблоны команд в contract.md переименованы в //.
+- Проверено: make build, make check, make lint, make test; цель /root/.config/opencode/AGENTS.md синхронизирована, каталог commands удалён.
+- Осталось: правило про анти ИИ-слоп сайты, правило про скиллы, чистка контекста и скиллов.
+- Следующий шаг: обсудить и утвердить правило про скиллы и анти-слоп, затем реализовать.
 
 ## Session state 2026-12-17: GitHub migration
 

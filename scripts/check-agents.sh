@@ -6,12 +6,7 @@ TMP="$(mktemp)"
 trap 'rm -f "$TMP"' EXIT
 
 {
-  awk '
-  /^<!-- commands:(start|end) -->$/ { pending = ""; next }
-  /^<!-- description: .* -->$/ { sub(/\n$/, "", pending); next }
-  /^$/ { pending = pending "\n"; next }
-  { if (started) printf "%s", pending; pending = ""; print; started = 1 }
-' "$ROOT/contract.md"
+  cat "$ROOT/contract.md"
   printf '\n'
   cat "$ROOT/capabilities.md"
 } > "$TMP"
