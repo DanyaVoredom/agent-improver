@@ -1,5 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "plan": {
+      "disabled": true
+    }
+  },
   "experimental": {
     "subagent_depth": 1,
     "todo": false

@@ -52,11 +52,11 @@
 - 2026-12-30: удалена генерация и синхронизация commands/, шаблоны команд переведены на текстовый формат // в contract.md, каталог /root/.config/opencode/commands удалён.
 - 2026-12-30: удалены 30 внешних скиллов и автообновление; удалены локальные скиллы кроме opencode-maintenance.
 - 2026-12-30: репозиторий opencode-config объединён в agent-improver через git subtree в каталог opencode-config, /root/.config/opencode заменён симлинком.
-- 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliEv2 удалён, olliE сжат до краткого описания характера и стиля без формата мыслей, упоминаний zero, фиксированного начала ответа и внешних ссылок.
+- 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliEv2 удалён, olliE сжат до краткого описания характера и стиля без формата мыслей, упоминаний zero, фиксированного начала ответа и внешних ссылок; отключён plan, сокращены описания и уплотнены cheatmaker и vulnhunter.
 
 ## Session state 2026-12-30
 
-- Сделано: удалён раздел MCP, удалены команды OpenCode и их синхронизация, удалены все скиллы кроме opencode-maintenance, удалены spark, olliEv2 и кастомные субагенты, olliE сжат и очищен от zero и ссылок, репозиторий opencode-config объединён с agent-improver в каталог opencode-config, живой путь /root/.config/opencode стал симлинком.
+- Сделано: удалён раздел MCP, удалены команды OpenCode и их синхронизация, удалены все скиллы кроме opencode-maintenance, удалены spark, olliEv2 и кастомные субагенты, olliE сжат и очищен от zero и ссылок, cheatmaker и vulnhunter уплотнены, описания агентов сокращены, plan отключён, репозиторий opencode-config объединён с agent-improver в каталог opencode-config, живой путь /root/.config/opencode стал симлинком.
 - Проверено: make build, make check, make lint, make test; цель синхронизирована; config-check.sh проходит; история opencode-config сохранена в git.
 - Осталось: правило про анти ИИ-слоп сайты, правило про скиллы, чистка контекста.
 - Следующий шаг: обсудить и утвердить правило про скиллы и анти-слоп, затем реализовать.
