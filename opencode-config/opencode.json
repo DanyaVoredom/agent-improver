@@ -1,0 +1,147 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "experimental": {
+    "subagent_depth": 1,
+    "todo": false
+  },
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "command": [
+          "/root/.local/bin/npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--headless",
+          "--isolated",
+          "--executablePath",
+          "/usr/bin/chromium",
+          "--chromeArg=--no-sandbox",
+          "--chromeArg=--disable-dev-shm-usage",
+          "--no-performance-crux",
+          "--no-usage-statistics"
+        ],
+        "type": "local",
+        "disabled": true
+      },
+      "context7": {
+        "disabled": true,
+        "command": [
+          "/root/.local/bin/npx",
+          "-y",
+          "@upstash/context7-mcp@latest"
+        ],
+        "cwd": "/root",
+        "environment": {
+          "CONTEXT7_API_KEY": "{file:/root/.config/opencode/context7.key}"
+        },
+        "pool": true,
+        "protocol": "2026-07-28",
+        "type": "local",
+        "timeout": {
+          "startup": 120000,
+          "catalog": 60000
+        }
+      },
+      "deepwiki": {
+        "disabled": true,
+        "protocol": "legacy",
+        "type": "remote",
+        "url": "https://mcp.deepwiki.com/mcp"
+      },
+      "frida": {
+        "command": ["/usr/local/bin/frida-mobile-mcp"],
+        "type": "local",
+        "environment": {
+          "FRIDA_MCP_REMOTE": "127.0.0.1:27042"
+        },
+        "disabled": true
+      },
+      "ghidra": {
+        "command": ["/usr/local/bin/bridge-mcp-ghidra"],
+        "disabled": true,
+        "type": "local"
+      },
+      "github": {
+        "disabled": true,
+        "command": ["/usr/local/bin/github-mcp-server", "stdio"],
+        "type": "local",
+        "environment": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "{file:/root/.config/opencode/github.key}"
+        },
+        "timeout": {
+          "startup": 120000,
+          "catalog": 60000
+        }
+      },
+      "opencode_console": {
+        "disabled": true,
+        "type": "remote",
+        "url": "https://opencode.ai/console/mcp"
+      },
+      "playwright": {
+        "command": [
+          "/root/.local/bin/npx",
+          "-y",
+          "@playwright/mcp@latest",
+          "--executable-path",
+          "/usr/bin/chromium",
+          "--no-sandbox",
+          "--headless",
+          "--isolated"
+        ],
+        "type": "local",
+        "disabled": true
+      },
+      "serena": {
+        "disabled": true,
+        "command": [
+          "/root/.local/bin/uvx",
+          "--refresh",
+          "--from",
+          "serena-agent@latest",
+          "serena",
+          "start-mcp-server",
+          "--context",
+          "claude-code",
+          "--project-from-cwd",
+          "--enable-web-dashboard",
+          "false"
+        ],
+        "type": "local",
+        "protocol": "2026-07-28",
+        "timeout": {
+          "startup": 120000,
+          "catalog": 60000
+        }
+      }
+    },
+    "timeout": {
+      "startup": 30000,
+      "catalog": 30000,
+      "execution": 300000
+    }
+  },
+  "permissions": [
+    {
+      "action": "*",
+      "effect": "allow",
+      "resource": "*"
+    }
+  ],
+  "websearch": {
+    "provider": "random"
+  },
+  "automations": false,
+  "plugins": [
+    "/root/.config/opencode/plugins/no-worktree",
+    "/root/.config/opencode/plugins/folder-title"
+  ],
+  "share": "disabled",
+  "snapshots": false,
+  "tool_output": {
+    "max_lines": 500,
+    "max_bytes": 16384
+  },
+  "formatter": false,
+  "update": "auto"
+}

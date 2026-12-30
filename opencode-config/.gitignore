@@ -1,0 +1,10 @@
+service.json
+AGENTS.md
+manulai.key
+danyai.key
+context7.key
+opencode.json.ssd
+*.bak*
+node_modules/
+*.log
+commands/
