@@ -42,5 +42,6 @@
 - Сделано: контракт версии 1.4.0, AGENTS.generated.md 14.0 КБ; opencode-config на симлинке; OpenCode 2.7.0, plan отключён, все 9 MCP отключены, шлюз и OPENCODE_MODELS_URL убраны; скилл opencode-maintenance проектный; агенты cheatmaker, vulnhunter, worker с единой стеной на sexual content involving minors; правило сайтов, docs/agents.md; .serena и временные файлы удалены, config-check использует mktemp с очисткой.
 - Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
 - Сервис OpenCode перезапущен 2026-12-31: pid 32076, OPENCODE_CONFIG_DIR=/root/projects/agent-improver/opencode-config, OPENCODE_MODELS_URL отсутствует; inotify-ошибка по симлинку больше не появляется.
+- 2026-12-31: из opencode.json убраны явные пути plugins, локальные folder-title и no-worktree находятся автоматически; дубликаты plugin ID и статус failed устранены.
 - Осталось: нет.
 - Следующий шаг: нет.

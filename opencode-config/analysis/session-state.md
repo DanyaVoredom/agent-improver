@@ -208,3 +208,9 @@
 - В opencode-config/service.json добавлен env OPENCODE_CONFIG_DIR=/root/projects/agent-improver/opencode-config, mode 0600 и остальные ключи сохранены. Сервис перезапущен: pid 32076, OPENCODE_MODELS_URL отсутствует.
 - Счётчик inotify_add_watch ошибок в логе не вырос (64 до и после перезапуска); свежих ERROR в хвосте лога нет. Временный лог перезапуска удалён.
 - Проверено: opencode service status, opencode debug agents, окружение процесса сервиса.
+
+# 2026-12-31: дубликаты локальных плагинов
+
+- После перевода config dir на реальный путь opencode-config локальные плагины грузились дважды: из /root/.config/opencode/plugins (явный plugins в opencode.json) и из /root/projects/agent-improver/opencode-config/plugins (автообнаружение). Дубликаты падали: Duplicate plugin ID: no-worktree и folder-title.
+- Удалён блок plugins из opencode-config/opencode.json, выполнен opencode reload. GET /api/plugin: folder-title и no-worktree active по одному, failed=0 (117 active всего).
+- Проверено: jq opencode.json, opencode reload, opencode api GET /api/plugin.

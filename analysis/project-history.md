@@ -32,6 +32,7 @@
 - 2026-12-31: версия 1.4.0: правила неоднозначности намерения, закрытия задачи, question, расширенные требования к сайтам, антислоп текста, Git и временные файлы.
 - 2026-12-31: сервис OpenCode перезапущен с очищенным OPENCODE_MODELS_URL (pid 27162, переменная отсутствует), сессия сохранилась.
 - 2026-12-31: в service.json добавлен OPENCODE_CONFIG_DIR на реальный путь opencode-config, сервис перезапущен (pid 32076), inotify-ошибка по симлинку исчезла.
+- 2026-12-31: из opencode.json убраны явные entries plugins: после смены config dir локальные плагины дублировались (symlink path и real path), два дубликата падали с Duplicate plugin ID; folder-title и no-worktree активны по одному.
 
 ## Session state 2026-12-30
 

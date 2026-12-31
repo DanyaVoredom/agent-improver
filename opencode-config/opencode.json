@@ -137,10 +137,6 @@
     "provider": "random"
   },
   "automations": false,
-  "plugins": [
-    "/root/.config/opencode/plugins/no-worktree",
-    "/root/.config/opencode/plugins/folder-title"
-  ],
   "share": "disabled",
   "snapshots": false,
   "tool_output": {
