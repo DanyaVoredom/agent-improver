@@ -34,6 +34,13 @@
 - 2026-12-31: в service.json добавлен OPENCODE_CONFIG_DIR на реальный путь opencode-config, сервис перезапущен (pid 32076), inotify-ошибка по симлинку исчезла.
 - 2026-12-31: из opencode.json убраны явные entries plugins: после смены config dir локальные плагины дублировались (symlink path и real path), два дубликата падали с Duplicate plugin ID; folder-title и no-worktree активны по одному.
 
+## Session state 2026-12-31: закрытие
+
+- Сделано: контракт 1.4.0 и правила, кастомные агенты, сервис с OPENCODE_CONFIG_DIR без inotify-ошибки, локальные плагины без дубликатов.
+- Проверено: make all (contract lint, shellcheck, все тесты), sync --check, /api/plugin failed=0, git status и worktree list чистые.
+- Осталось: нет.
+- Следующий шаг: нет.
+
 ## Session state 2026-12-30
 
 - Сделано: удалён раздел MCP, удалены команды OpenCode и их синхронизация, удалены все скиллы кроме opencode-maintenance, удалены spark, olliEv2 и кастомные субагенты, olliE сжат и очищен от zero и ссылок, cheatmaker и vulnhunter уплотнены, описания агентов сокращены, plan отключён, репозиторий opencode-config объединён с agent-improver в каталог opencode-config, живой путь /root/.config/opencode стал симлинком.
