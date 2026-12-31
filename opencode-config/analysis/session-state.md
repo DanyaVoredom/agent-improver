@@ -154,3 +154,10 @@
 - Создан opencode-config/agents/worker.md, mode primary, без персоны, roleplay-рамки, обязательного вступления, фраз и сигнатур. Сохранены полные ответы без преамбул и отказов; единственная жёсткая стена это sexual content involving minors, ответ одной строкой отказа без деталей.
 - olliE не изменялся.
 - Проверено: opencode reload, opencode debug agents (worker присутствует, system prompt загружен).
+
+# 2026-12-31: правило сайтов и docs/agents.md
+
+- В contract.md добавлен раздел Сайты: монохром, без синих и фиолетовых неонов, градиентов, зелёных карточек статуса и длинных тире; сайт не должен выглядеть сгенерированным ИИ. VERSION 1.3.0, CHANGELOG обновлён, AGENTS.generated.md пересобран, глобальный AGENTS.md синхронизирован (12659 байт).
+- Удалён старый бэкап opencode-config/AGENTS.md.bak.TAYVIwDI; свежий бэкап после sync также удалён.
+- Добавлен docs/agents.md с описанием кастомных агентов, их стен и порядка добавления; ссылка добавлена в README.md.
+- Проверено: make all (lint, shellcheck, 40 тестов), sync --check, cmp AGENTS.generated.md с глобальным AGENTS.md.
