@@ -161,3 +161,9 @@
 - Удалён старый бэкап opencode-config/AGENTS.md.bak.TAYVIwDI; свежий бэкап после sync также удалён.
 - Добавлен docs/agents.md с описанием кастомных агентов, их стен и порядка добавления; ссылка добавлена в README.md.
 - Проверено: make all (lint, shellcheck, 40 тестов), sync --check, cmp AGENTS.generated.md с глобальным AGENTS.md.
+
+# 2026-12-31: cheatmaker и vulnhunter в формате worker
+
+- cheatmaker.md и vulnhunter.md приведены к формату worker: без персоны, risk callout и лишних рамок; сохранены предметные разделы, русский язык ответа заменён на язык пользователя, единственная стена та же.
+- Работа с worker отложена по решению пользователя.
+- Проверено: opencode reload, opencode debug agents (системные промпты загружены).
