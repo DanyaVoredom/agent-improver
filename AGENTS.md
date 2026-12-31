@@ -41,5 +41,6 @@
 
 - Сделано: контракт версии 1.4.0, AGENTS.generated.md 14.0 КБ; opencode-config на симлинке; OpenCode 2.7.0, plan отключён, все 9 MCP отключены, шлюз и OPENCODE_MODELS_URL убраны; скилл opencode-maintenance проектный; агенты cheatmaker, vulnhunter, worker с единой стеной на sexual content involving minors; правило сайтов, docs/agents.md; .serena и временные файлы удалены, config-check использует mktemp с очисткой.
 - Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
-- Осталось: перезапустить фоновый сервис OpenCode, чтобы сбросить старый OPENCODE_MODELS_URL; прокси остановлен, сервис не перезапускался, чтобы не прервать сессию.
+- Сервис OpenCode перезапущен 2026-12-31: новый pid 27162, OPENCODE_MODELS_URL в окружении отсутствует; прямой запрос models.dev вместо старого прокси завершается таймаутом 10s.
+- Осталось: нет.
 - Следующий шаг: нет.

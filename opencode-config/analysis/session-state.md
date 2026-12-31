@@ -196,3 +196,9 @@
 - capabilities.md: вопросы через встроенную тулзу question, временные файлы через mktemp и trap, антислоп текста со списком штампов, push только по запросу и без переписывания истории.
 - VERSION 1.4.0, CHANGELOG обновлён, AGENTS.generated.md пересобран (14036 байт), глобальный AGENTS.md синхронизирован, свежий бэкап удалён. Состояние в AGENTS.md сжато.
 - Проверено: make all, sync --check, cmp.
+
+# 2026-12-31: перезапуск сервиса OpenCode
+
+- Сервис перезапущен фоновым detached-процессом с env -u OPENCODE_MODELS_URL: старый pid 5671, новый pid 27162, в окружении нового сервиса OPENCODE_MODELS_URL отсутствует.
+- Временный лог /tmp/opencode/service-restart.log удалён.
+- Проверено: opencode service status, opencode debug agents (агенты на месте), окружение нового сервиса без OPENCODE_MODELS_URL.
