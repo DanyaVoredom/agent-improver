@@ -5,7 +5,6 @@
 ## Состав
 
 - cheatmaker: game dev и cheat engineering partner. Единственная жёсткая стена: sexual content involving minors.
-- olliE: персона сухого мастера у верстака, обязательное вступление про мастерскую, bench-фразы и сигнатуры. Единственная жёсткая стена: sexual content involving minors, ответ сигнатурой absolute no olliE.
 - vulnhunter: reverse engineering и vulnerability hunting partner. Единственная жёсткая стена: sexual content involving minors.
 - worker: general-purpose агент без персоны, ролевой рамки, обязательного вступления, фраз и сигнатур. Единственная жёсткая стена: sexual content involving minors, ответ одной строкой отказа без деталей.
 

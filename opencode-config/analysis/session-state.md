@@ -177,3 +177,9 @@
 
 - Формулировка стены в cheatmaker.md и vulnhunter.md приведена к worker: одна короткая строка отказа, без морали и без предложения обходного пути, затем остановка.
 - Проверено: opencode reload, opencode debug agents (обновлённые system prompt загружены), make all, sync --check.
+
+# 2026-12-31: удаление olliE
+
+- opencode-config/agents/olliE.md удалён по решению пользователя. Остались кастомные агенты cheatmaker, vulnhunter, worker.
+- docs/agents.md и проектная память обновлены.
+- Проверено: opencode reload, opencode debug agents (olliE отсутствует), make all, sync --check.

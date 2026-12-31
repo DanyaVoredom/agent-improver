@@ -13,7 +13,7 @@
 - VERSION и CHANGELOG.md: версия и история контракта.
 - Makefile, docs/, templates/, tests/: сборка, документация, шаблон и тесты.
 - docs/agents.md: кастомные агенты OpenCode, их стены и добавление новых.
-- opencode-config/: конфигурация OpenCode, кастомные агенты cheatmaker, olliE, vulnhunter, worker, плагины и analysis; plan отключён; /root/.config/opencode это симлинк на этот каталог.
+- opencode-config/: конфигурация OpenCode, кастомные агенты cheatmaker, vulnhunter, worker, плагины и analysis; plan отключён; /root/.config/opencode это симлинк на этот каталог.
 - opencode-config/agents/worker.md: primary-агент без персоны и ролевых элементов; единственная жёсткая стена это sexual content involving minors.
 - .opencode/skills/opencode-maintenance/: проектный скилл обслуживания OpenCode; доступен только в этом проекте.
 - analysis/project-history.md: история изменений и прошлые session state.
@@ -39,6 +39,6 @@
 
 ## Состояние
 
-- Сделано: контракт и конфиг почищены, версия 1.3.0; contract.md и capabilities.md сжаты до 12.7 КБ; opencode-config объединён симлинком; внешние и лишние скиллы и агенты удалены, olliE сжат, plan отключён; шлюз каталога моделей удалён, /root/.local/bin/opencode ведёт на /root/.opencode/bin/opencode, OPENCODE_MODELS_URL убран из service.json; скилл opencode-maintenance перенесён в проектный .opencode/skills и обновлён под OpenCode 2.7.0 и отключённые MCP; создан агент worker без персоны; cheatmaker и vulnhunter приведены к формату worker; у worker, cheatmaker и vulnhunter единственная стена на sexual content involving minors уточнена до одной строки отказа без морали и обходных путей; добавлено правило оформления сайтов и docs/agents.md; старые заметки и бэкапы удалены.
+- Сделано: контракт и конфиг почищены, версия 1.3.0; contract.md и capabilities.md сжаты до 12.7 КБ; opencode-config объединён симлинком; внешние и лишние скиллы и агенты удалены, olliE удалён, plan отключён; шлюз каталога моделей удалён, /root/.local/bin/opencode ведёт на /root/.opencode/bin/opencode, OPENCODE_MODELS_URL убран из service.json; скилл opencode-maintenance перенесён в проектный .opencode/skills и обновлён под OpenCode 2.7.0 и отключённые MCP; создан агент worker без персоны; cheatmaker и vulnhunter приведены к формату worker; у worker, cheatmaker и vulnhunter единственная стена на sexual content involving minors уточнена до одной строки отказа без морали и обходных путей; добавлено правило оформления сайтов и docs/agents.md; старые заметки и бэкапы удалены.
 - Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
 - Особенность: текущий сервис OpenCode сохраняет старый OPENCODE_MODELS_URL до перезапуска; прокси остановлен, сервис не перезапускался, чтобы не прервать сессию.
