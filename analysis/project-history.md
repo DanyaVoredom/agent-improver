@@ -28,6 +28,7 @@
 - 2026-12-31: стена worker уточнена: одна строка отказа без морали, оценок и предложения обходного пути.
 - 2026-12-31: та же формулировка стены применена к cheatmaker и vulnhunter.
 - 2026-12-31: olliE удалён по решению пользователя; остались cheatmaker, vulnhunter, worker.
+- 2026-12-31: удалён неиспользуемый opencode-config/.serena, очищены временные файлы в /tmp/opencode и /tmp/opencode-agents*; config-check.sh переведён на mktemp с очисткой.
 
 ## Session state 2026-12-30
 

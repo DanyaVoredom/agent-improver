@@ -6,6 +6,9 @@ SKILLS=/root/projects/agent-improver/.opencode/skills
 AGENTS=/root/.config/opencode/agents
 LOG=/root/.local/share/opencode/log/opencode.log
 FAIL=0
+AGENTS_JSON="$(mktemp /tmp/opencode-agents.XXXXXX)"
+AGENTS_ERR="$(mktemp /tmp/opencode-agents-err.XXXXXX)"
+trap 'rm -f "$AGENTS_JSON" "$AGENTS_ERR"' EXIT
 
 ok() {
 	printf 'PASS  %s\n' "$1"
@@ -43,14 +46,14 @@ section "service"
 opencode service status 2>&1 || bad "opencode service status failed"
 
 section "agents"
-if timeout 90 opencode debug agents >/tmp/opencode-agents.json 2>/tmp/opencode-agents.err; then
-	if jq -e . /tmp/opencode-agents.json >/dev/null 2>&1; then
-		printf 'agents: %s\n' "$(jq -r 'map(.id) | join(", ")' /tmp/opencode-agents.json)"
+if timeout 90 opencode debug agents >"$AGENTS_JSON" 2>"$AGENTS_ERR"; then
+	if jq -e . "$AGENTS_JSON" >/dev/null 2>&1; then
+		printf 'agents: %s\n' "$(jq -r 'map(.id) | join(", ")' "$AGENTS_JSON")"
 	else
 		bad "agent output is not JSON"
 	fi
 else
-	bad "opencode debug agents failed: $(head -2 /tmp/opencode-agents.err)"
+	bad "opencode debug agents failed: $(head -2 "$AGENTS_ERR")"
 fi
 
 section "mcp"

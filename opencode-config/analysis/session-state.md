@@ -183,3 +183,9 @@
 - opencode-config/agents/olliE.md удалён по решению пользователя. Остались кастомные агенты cheatmaker, vulnhunter, worker.
 - docs/agents.md и проектная память обновлены.
 - Проверено: opencode reload, opencode debug agents (olliE отсутствует), make all, sync --check.
+
+# 2026-12-31: уборка .serena и временных файлов
+
+- Удалён неиспользуемый каталог opencode-config/.serena (MCP serena отключён). Удалены 138 старых каталогов /tmp/opencode/agent-improver-test.* и файлы /tmp/opencode-agents.json, /tmp/opencode-agents.err.
+- config-check.sh переведён на mktemp для вывода агентов и trap очистки; после запуска временные файлы не остаются.
+- Проверено: config-check.sh (all checks passed), make all, sync --check.
