@@ -172,3 +172,8 @@
 
 - В worker.md уточнена формулировка единственной стены: одна короткая строка отказа, без морали и без предложения обходного пути, затем остановка. Остальные правила и агенты не менялись.
 - Проверено: opencode reload, opencode debug agents (обновлённый system prompt загружен), make all, sync --check.
+
+# 2026-12-31: стена cheatmaker и vulnhunter
+
+- Формулировка стены в cheatmaker.md и vulnhunter.md приведена к worker: одна короткая строка отказа, без морали и без предложения обходного пути, затем остановка.
+- Проверено: opencode reload, opencode debug agents (обновлённые system prompt загружены), make all, sync --check.

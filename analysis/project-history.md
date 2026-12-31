@@ -26,6 +26,7 @@
 - 2026-12-31: добавлено правило оформления сайтов в contract.md, версия 1.3.0; добавлен docs/agents.md, бэкап opencode-config/AGENTS.md.bak.TAYVIwDI удалён.
 - 2026-12-31: cheatmaker и vulnhunter приведены к формату worker без персоны и risk callout, с той же единственной стеной на sexual content involving minors.
 - 2026-12-31: стена worker уточнена: одна строка отказа без морали, оценок и предложения обходного пути.
+- 2026-12-31: та же формулировка стены применена к cheatmaker и vulnhunter.
 
 ## Session state 2026-12-30
 
