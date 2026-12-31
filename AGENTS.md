@@ -41,6 +41,6 @@
 
 - Сделано: контракт версии 1.4.0, AGENTS.generated.md 14.0 КБ; opencode-config на симлинке; OpenCode 2.7.0, plan отключён, все 9 MCP отключены, шлюз и OPENCODE_MODELS_URL убраны; скилл opencode-maintenance проектный; агенты cheatmaker, vulnhunter, worker с единой стеной на sexual content involving minors; правило сайтов, docs/agents.md; .serena и временные файлы удалены, config-check использует mktemp с очисткой.
 - Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
-- Сервис OpenCode перезапущен 2026-12-31: новый pid 27162, OPENCODE_MODELS_URL в окружении отсутствует; прямой запрос models.dev вместо старого прокси завершается таймаутом 10s.
+- Сервис OpenCode перезапущен 2026-12-31: pid 32076, OPENCODE_CONFIG_DIR=/root/projects/agent-improver/opencode-config, OPENCODE_MODELS_URL отсутствует; inotify-ошибка по симлинку больше не появляется.
 - Осталось: нет.
 - Следующий шаг: нет.

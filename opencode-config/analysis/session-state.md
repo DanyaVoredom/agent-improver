@@ -202,3 +202,9 @@
 - Сервис перезапущен фоновым detached-процессом с env -u OPENCODE_MODELS_URL: старый pid 5671, новый pid 27162, в окружении нового сервиса OPENCODE_MODELS_URL отсутствует.
 - Временный лог /tmp/opencode/service-restart.log удалён.
 - Проверено: opencode service status, opencode debug agents (агенты на месте), окружение нового сервиса без OPENCODE_MODELS_URL.
+
+# 2026-12-31: OPENCODE_CONFIG_DIR и inotify
+
+- В opencode-config/service.json добавлен env OPENCODE_CONFIG_DIR=/root/projects/agent-improver/opencode-config, mode 0600 и остальные ключи сохранены. Сервис перезапущен: pid 32076, OPENCODE_MODELS_URL отсутствует.
+- Счётчик inotify_add_watch ошибок в логе не вырос (64 до и после перезапуска); свежих ERROR в хвосте лога нет. Временный лог перезапуска удалён.
+- Проверено: opencode service status, opencode debug agents, окружение процесса сервиса.
