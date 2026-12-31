@@ -22,6 +22,7 @@
 - 2026-12-30: удалены агент spark и кастомные субагенты apk-analyst, frida-operator, reverser, reviewer; olliEv2 удалён, olliE сжат до краткого описания характера и стиля без формата мыслей, упоминаний zero, фиксированного начала ответа и внешних ссылок; отключён plan, сокращены описания и уплотнены cheatmaker и vulnhunter.
 - 2026-12-30: contract.md и capabilities.md сжаты до 12.2 КБ, версия 1.2.0; удалён шлюз каталога моделей и OPENCODE_MODELS_URL из service.json, symlink ведёт на бинарник; обновлён скилл opencode-maintenance под OpenCode 2.7.0; удалены старые analysis-заметки и бэкапы.
 - 2026-12-30: скилл opencode-maintenance перенесён из opencode-config/skills в проектный .opencode/skills, пути скилла и config-check.sh обновлены; глобальный каталог скиллов удалён.
+- 2026-12-31: создан primary-агент worker без персоны и ролевых элементов; единственная жёсткая стена на sexual content involving minors, olliE не изменялся.
 
 ## Session state 2026-12-30
 

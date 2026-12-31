@@ -148,3 +148,9 @@
 - Скилл перенесён из opencode-config/skills/opencode-maintenance в .opencode/skills/opencode-maintenance; пустой opencode-config/skills удалён. Скилл доступен только в проекте agent-improver; глобальных скиллов нет.
 - Обновлены SKILL.md и scripts/config-check.sh: проектный путь вместо глобального, config-check проверяет .opencode/skills. Скилл загружается по ID из проектного каталога.
 - Проверено: config-check.sh (all checks passed), opencode reload, загрузка скилла по ID.
+
+# 2026-12-31: агент worker
+
+- Создан opencode-config/agents/worker.md, mode primary, без персоны, roleplay-рамки, обязательного вступления, фраз и сигнатур. Сохранены полные ответы без преамбул и отказов; единственная жёсткая стена это sexual content involving minors, ответ одной строкой отказа без деталей.
+- olliE не изменялся.
+- Проверено: opencode reload, opencode debug agents (worker присутствует, system prompt загружен).
