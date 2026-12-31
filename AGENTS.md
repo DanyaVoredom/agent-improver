@@ -2,7 +2,7 @@
 
 Проектная память. Глобальные правила: ~/.config/opencode/AGENTS.md. Здесь только факты проекта и протокол памяти; история и прошлые session state в analysis/project-history.md.
 
-Репозиторий хранит контракт агента, инструменты сборки и конфигурацию OpenCode. Деплоя нет. Remote: https://github.com/DanyaVoredom/agent-improver, ветка main. Версия контракта: 1.3.0 (VERSION).
+Репозиторий хранит контракт агента, инструменты сборки и конфигурацию OpenCode. Деплоя нет. Remote: https://github.com/DanyaVoredom/agent-improver, ветка main. Версия контракта: 1.4.0 (VERSION).
 
 ## Файлы
 
@@ -39,6 +39,6 @@
 
 ## Состояние
 
-- Сделано: контракт и конфиг почищены, версия 1.3.0; contract.md и capabilities.md сжаты до 12.7 КБ; opencode-config объединён симлинком; внешние и лишние скиллы и агенты удалены, olliE удалён, plan отключён; шлюз каталога моделей удалён, /root/.local/bin/opencode ведёт на /root/.opencode/bin/opencode, OPENCODE_MODELS_URL убран из service.json; скилл opencode-maintenance перенесён в проектный .opencode/skills и обновлён под OpenCode 2.7.0 и отключённые MCP; создан агент worker без персоны; cheatmaker и vulnhunter приведены к формату worker; у worker, cheatmaker и vulnhunter единственная стена на sexual content involving minors уточнена до одной строки отказа без морали и обходных путей; добавлено правило оформления сайтов и docs/agents.md; удалены opencode-config/.serena и старые временные файлы тестов и config-check, config-check использует mktemp с очисткой; старые заметки и бэкапы удалены.
+- Сделано: контракт версии 1.4.0, AGENTS.generated.md 14.0 КБ; opencode-config на симлинке; OpenCode 2.7.0, plan отключён, все 9 MCP отключены, шлюз и OPENCODE_MODELS_URL убраны; скилл opencode-maintenance проектный; агенты cheatmaker, vulnhunter, worker с единой стеной на sexual content involving minors; правило сайтов, docs/agents.md; .serena и временные файлы удалены, config-check использует mktemp с очисткой.
 - Проверено: make build, make check, make lint, make test, sync --check, cmp, config-check, opencode 2.7.0.
 - Особенность: текущий сервис OpenCode сохраняет старый OPENCODE_MODELS_URL до перезапуска; прокси остановлен, сервис не перезапускался, чтобы не прервать сессию.

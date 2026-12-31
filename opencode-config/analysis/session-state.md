@@ -189,3 +189,10 @@
 - Удалён неиспользуемый каталог opencode-config/.serena (MCP serena отключён). Удалены 138 старых каталогов /tmp/opencode/agent-improver-test.* и файлы /tmp/opencode-agents.json, /tmp/opencode-agents.err.
 - config-check.sh переведён на mktemp для вывода агентов и trap очистки; после запуска временные файлы не остаются.
 - Проверено: config-check.sh (all checks passed), make all, sync --check.
+
+# 2026-12-31: контракт 1.4.0
+
+- contract.md: неоднозначность намерения (один короткий вопрос при разрушительной ошибке), закрытие задачи с итогом и хэшем коммита, расширенный раздел Сайты (glassmorphism, карточные сетки, эмодзи-иконки, стоковые иллюстрации, шаблонные заголовки).
+- capabilities.md: вопросы через встроенную тулзу question, временные файлы через mktemp и trap, антислоп текста со списком штампов, push только по запросу и без переписывания истории.
+- VERSION 1.4.0, CHANGELOG обновлён, AGENTS.generated.md пересобран (14036 байт), глобальный AGENTS.md синхронизирован, свежий бэкап удалён. Состояние в AGENTS.md сжато.
+- Проверено: make all, sync --check, cmp.
